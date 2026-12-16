@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Pahadi Cup Café, Dehradun — Demo Website</title>
+<meta name="description" content="Pahadi Cup Café, Dehradun — coffee aur snacks. Yeh ek demo website hai jo Kartik Bisht ne local business ke liye namune ke taur par banayi hai." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --green:#173d2c; --green-2:#0f2c1f; --green-3:#1f5139;
+    --amber:#e8a33d; --amber-2:#c97f1e;
+    --paper:#faf6ee; --paper-2:#f1e9d8; --ink:#221a12; --muted:#6d5f4c;
+    --card:#fffdf7; --line:#e3d7bf; --wa:#1faa55; --wa-dark:#128c4a;
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --paper:#141a16; --paper-2:#1a221c; --ink:#f2ead9; --muted:#b3a78f;
+      --card:#1d2620; --line:#33413a; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"DM Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.55}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.12;margin:0}
+  h2{font-size:clamp(30px,5vw,44px)}
+  .lead{color:var(--muted);font-size:17px;max-width:640px}
+
+  /* Demo banner */
+  .demo-banner{background:var(--amber);color:#2b1a02;text-align:center;
+    padding:10px 16px;font-weight:700;font-size:14.5px;line-height:1.45}
+  .demo-banner .tag{display:inline-block;background:#2b1a02;color:var(--amber);border-radius:999px;
+    padding:1px 10px;font-size:12px;letter-spacing:.08em;margin-right:8px;vertical-align:1px}
+
+  /* Nav */
+  header.nav{position:sticky;top:0;z-index:40;background:var(--green-2);color:#f5eedd;
+    box-shadow:0 2px 14px rgba(0,0,0,.25)}
+  .nav-in{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:40px}
+  .brand .cup{width:38px;height:38px;border-radius:11px;background:var(--amber);display:grid;place-items:center;flex:none}
+  .brand b{font-family:"DM Serif Display",serif;font-weight:400;font-size:21px;letter-spacing:.01em;white-space:nowrap}
+  .brand small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#cdbd97;font-family:"DM Sans",sans-serif}
+  nav.links{display:flex;gap:4px;margin-left:auto}
+  nav.links a{text-decoration:none;padding:10px 13px;border-radius:999px;font-weight:500;font-size:15px;min-height:40px;display:flex;align-items:center}
+  nav.links a:hover{background:rgba(255,255,255,.1)}
+  .btn{display:inline-flex;align-items:center;gap:9px;border:none;border-radius:999px;
+    padding:13px 22px;font-weight:700;font-size:16px;text-decoration:none;min-height:48px;transition:transform .15s,background .15s}
+  .btn:active{transform:scale(.97)}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-wa:hover{background:var(--wa-dark)}
+  .btn-amber{background:var(--amber);color:#2b1a02}
+  .btn-amber:hover{background:#f2b355}
+  .btn-ghost{background:transparent;color:#f5eedd;border:1.5px solid rgba(245,238,221,.55)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .nav .btn{padding:10px 18px;min-height:44px;font-size:15px}
+  @media (max-width:760px){
+    .nav-in{flex-wrap:wrap;gap:6px 12px;padding-top:10px;padding-bottom:10px}
+    nav.links{order:3;width:100%;margin:0;flex-wrap:wrap}
+    nav.links::-webkit-scrollbar{display:none}
+    nav.links a{padding:8px 9px;white-space:nowrap;font-size:14.5px}
+    .nav .btn{margin-left:auto}
+  }
+
+  /* Hero */
+  .hero{position:relative;color:#fdf6e7;isolation:isolate}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(90deg,rgba(10,26,18,.88) 0%,rgba(10,26,18,.62) 52%,rgba(10,26,18,.18) 100%)}
+  .hero-in{padding-top:clamp(56px,10vw,110px);padding-bottom:clamp(48px,8vw,84px);max-width:680px}
+  .hero .place{display:inline-flex;align-items:center;gap:7px;background:rgba(0,0,0,.35);
+    border:1px solid rgba(253,246,231,.35);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600}
+  .hero h1{font-size:clamp(42px,8vw,72px);margin:20px 0 14px}
+  .hero h1 em{color:var(--amber);font-style:normal}
+  .hero p{font-size:clamp(16.5px,2.4vw,19px);color:#efe3c8;margin:0 0 28px;max-width:520px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;font-size:15px;color:#f5eedd}
+  .hero-facts span{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;flex:none}
+  .dot.closed{background:#f87171}
+
+  section{padding:clamp(52px,8vw,84px) 0}
+  .sec-head{margin-bottom:34px}
+  .sec-head .kicker{color:var(--amber-2);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;margin:0 0 8px}
+  @media (prefers-color-scheme:dark){.sec-head .kicker{color:var(--amber)}}
+  .sec-head p{margin:10px 0 0}
+
+  /* Menu */
+  .menu-sec{background:var(--green);color:#f5eedd}
+  .menu-sec .lead{color:#cfc2a2}
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+  .tab{background:transparent;color:#f5eedd;border:1.5px solid rgba(245,238,221,.4);
+    border-radius:999px;padding:11px 22px;font-weight:700;font-size:15.5px;min-height:46px}
+  .tab[aria-selected="true"]{background:var(--amber);border-color:var(--amber);color:#2b1a02}
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px}
+  @media (max-width:760px){.menu-grid{grid-template-columns:1fr}}
+  .item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.05);
+    border:1px solid rgba(245,238,221,.14);border-radius:var(--radius);padding:16px 18px}
+  .item[hidden]{display:none}
+  .item .info{flex:1;min-width:0}
+  .item h3{font-size:19px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .veg{width:15px;height:15px;border:1.8px solid #4ade80;border-radius:3.5px;display:inline-grid;place-items:center;flex:none}
+  .veg::after{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80}
+  .item p{margin:4px 0 0;color:#cfc2a2;font-size:14.5px}
+  .item .price{font-weight:900;font-size:18px;color:var(--amber);white-space:nowrap}
+  .item .special{font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;
+    background:var(--amber);color:#2b1a02;border-radius:999px;padding:2px 9px;font-family:"DM Sans",sans-serif}
+  .add-btn{margin-top:10px;background:transparent;color:var(--amber);border:1.5px solid var(--amber);
+    border-radius:999px;padding:8px 18px;font-weight:700;font-size:14.5px;min-height:40px}
+  .add-btn:hover{background:var(--amber);color:#2b1a02}
+  .menu-note{margin-top:26px;color:#cfc2a2;font-size:14.5px}
+
+  /* Gallery */
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .gal figure{margin:0;border-radius:var(--radius);overflow:hidden;position:relative;cursor:pointer;border:none;padding:0;background:var(--paper-2);text-align:left}
+  .gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;transition:transform .35s}
+  .gal figure:hover img{transform:scale(1.05)}
+  .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;color:#fff;font-weight:700;font-size:14.5px;
+    background:linear-gradient(transparent,rgba(0,0,0,.72))}
+  .gal .wide{grid-column:span 2}
+  .gal .wide img{aspect-ratio:auto;height:100%}
+  @media (max-width:760px){.gal{grid-template-columns:1fr 1fr}.gal .wide{grid-column:span 2}.gal .wide img{aspect-ratio:16/10}}
+
+  /* About */
+  .about-sec{background:var(--paper-2)}
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,5vw,56px);align-items:center}
+  @media (max-width:820px){.about-grid{grid-template-columns:1fr}}
+  .about-grid img{border-radius:22px;aspect-ratio:4/3;object-fit:cover;width:100%}
+  .about-grid p{color:var(--muted);font-size:16.5px}
+  .features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+  @media (max-width:480px){.features{grid-template-columns:1fr}}
+  .feat{display:flex;gap:12px;align-items:flex-start}
+  .feat .ic{width:42px;height:42px;flex:none;border-radius:12px;background:var(--green);display:grid;place-items:center}
+  .feat b{display:block;font-size:15.5px}
+  .feat span{color:var(--muted);font-size:14px}
+
+  /* Visit / contact */
+  .visit-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(26px,5vw,56px)}
+  @media (max-width:820px){.visit-grid{grid-template-columns:1fr}}
+  .info-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+  .info-row{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .info-row:last-child{border-bottom:none}
+  .info-row .ic{width:42px;height:42px;flex:none;border-radius:12px;background:var(--paper-2);display:grid;place-items:center}
+  .info-row b{display:block}
+  .info-row span{color:var(--muted);font-size:15px}
+  form{display:grid;gap:14px}
+  label{font-weight:700;font-size:15px;display:grid;gap:6px}
+  input,select,textarea{font:inherit;font-size:16px;padding:13px 15px;border:1.5px solid var(--line);
+    border-radius:13px;background:var(--card);color:var(--ink);min-height:50px;width:100%}
+  textarea{min-height:104px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
+  .form-note{color:var(--muted);font-size:14px;margin:0}
+
+  /* Pitch */
+  .pitch{background:var(--green-2);color:#f5eedd}
+  .pitch-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(26px,5vw,56px);align-items:center}
+  @media (max-width:820px){.pitch-grid{grid-template-columns:1fr}}
+  .pitch p{color:#cfc2a2;font-size:16.5px}
+  .pitch ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:11px;font-size:16px}
+  .pitch li{display:flex;gap:11px;align-items:flex-start}
+  .pitch li svg{flex:none;margin-top:3px}
+  .price-card{background:var(--amber);color:#2b1a02;border-radius:24px;padding:30px;text-align:center}
+  .price-card .amt{font-family:"DM Serif Display",serif;font-size:56px;line-height:1}
+  .price-card p{color:#5a3d08;margin:8px 0 0;font-weight:600}
+  .price-card .btn{background:#2b1a02;color:var(--amber);margin-top:20px;width:100%;justify-content:center}
+
+  footer{background:var(--green-2);color:#bfae87;padding:34px 0 calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:14.5px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+  footer b{color:#f5eedd;font-family:"DM Serif Display",serif;font-weight:400;font-size:18px}
+
+  /* Floating WhatsApp + order tray */
+  .float-wa{position:fixed;right:16px;z-index:50;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;align-items:center;gap:10px;background:var(--wa);color:#fff;border:none;
+    border-radius:999px;padding:15px 22px 15px 18px;font-weight:900;font-size:16px;min-height:56px;
+    box-shadow:0 10px 28px rgba(0,0,0,.35);transition:background .15s;display:none}
+  .float-wa.show{display:flex}
+  .float-wa:hover{background:var(--wa-dark)}
+  .tray{position:fixed;left:50%;transform:translateX(-50%);z-index:51;
+    bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--ink);color:var(--paper);border:none;border-radius:999px;
+    padding:14px 24px;font-weight:800;font-size:15.5px;min-height:52px;white-space:nowrap;
+    box-shadow:0 12px 30px rgba(0,0,0,.4);display:none;gap:12px;align-items:center}
+  .tray.show{display:flex}
+  .tray .total{color:var(--amber)}
+
+  /* Modal */
+  .modal{position:fixed;inset:0;z-index:80;display:none;place-items:end center;background:rgba(8,18,12,.62);padding:0}
+  .modal.open{display:grid}
+  @media (min-width:640px){.modal{place-items:center;padding:20px}}
+  .sheet{background:var(--paper);color:var(--ink);width:100%;max-width:520px;border-radius:24px 24px 0 0;
+    padding:26px 24px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-height:88vh;overflow:auto}
+  @media (min-width:640px){.sheet{border-radius:24px;padding-bottom:26px}}
+  .sheet h3{font-size:26px;margin-bottom:8px}
+  .sheet p{color:var(--muted);margin:0 0 16px}
+  .msg-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;
+    white-space:pre-wrap;font-size:15px;margin-bottom:18px}
+  .sheet .row{display:flex;gap:10px;flex-wrap:wrap}
+  .btn-dark{background:var(--green);color:#f5eedd}
+  .btn-line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+  .lightbox img{width:100%;border-radius:16px;max-height:70vh;object-fit:cover}
+  .toast{position:fixed;left:50%;transform:translate(-50%,-160%);top:calc(14px + env(safe-area-inset-top,0px));
+    z-index:90;background:var(--ink);color:var(--paper);border-radius:999px;padding:12px 22px;
+    font-weight:700;font-size:15px;transition:transform .3s;box-shadow:0 10px 26px rgba(0,0,0,.35);max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-banner"><span class="tag">DEMO</span>Yeh ek demo website hai — Kartik Bisht dwara banayi gayi, aapke business ke liye aisi hi site ban sakti hai.</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Pahadi Cup Café — home">
+      <span class="cup" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2b1a02" stroke-width="2" stroke-linecap="round"><path d="M4 9h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1-1 1.4-1 2.4M12 3c0 1-1 1.4-1 2.4"/></svg></span>
+      <span><b>Pahadi Cup Café</b><small>Dehradun</small></span>
+    </a>
+    <nav class="links" aria-label="Page sections">
+      <a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#about">Humari Kahani</a><a href="#visit">Aaiye Milne</a>
+    </nav>
+    <button class="btn btn-wa" data-wa type="button">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.7-.81-.22-.08-.38-.12-.55.13-.16.24-.63.8-.77.96-.14.17-.29.19-.54.06-.25-.12-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.37 1 2.53.13.17 1.73 2.64 4.19 3.7.59.25 1.04.41 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+      WhatsApp Order
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <img class="bg" src="assets/hero.jpg" alt="Café ke andar lakdi ki mez-kursiyaan, counter par coffee machine aur garam roshni" fetchpriority="high" />
+    <div class="wrap hero-in">
+      <span class="place">Rajpur Road, Dehradun</span>
+      <h1>Dehradun ki shaam,<br /><em>ek cup coffee</em> ke saath.</h1>
+      <p>Pahadi Cup Café — Rajpur Road par chhota sa cafe hai. Coffee, chai aur snacks milte hain. Baith kar kaam bhi kar sakte hain.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-wa" data-wa type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.7-.81-.22-.08-.38-.12-.55.13-.16.24-.63.8-.77.96-.14.17-.29.19-.54.06-.25-.12-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.37 1 2.53.13.17 1.73 2.64 4.19 3.7.59.25 1.04.41 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+          WhatsApp par Order Karein
+        </button>
+        <a class="btn btn-ghost" href="#menu">Menu Dekhein</a>
+      </div>
+      <div class="hero-facts">
+        <span><span class="dot" id="openDot"></span><span id="openText">Subah 9 – Raat 10, har din</span></span>
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>12, Rajpur Road ke paas, Dehradun</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <section class="menu-sec" id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Menu</p>
+        <h2>Kya khayenge, kya piyenge?</h2>
+        <p class="lead">Jo khana hai, us par Add dabaiye. Order WhatsApp message ban jayega.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Menu categories">
+        <button class="tab" role="tab" aria-selected="true" data-cat="all" type="button">Sab Kuch</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="coffee" type="button">Coffee &amp; Chai</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="snacks" type="button">Snacks</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="meetha" type="button">Kuch Meetha</button>
+      </div>
+      <div class="menu-grid" id="menuGrid">
+        <article class="item" data-cat="coffee"><div class="info">
+          <h3><span class="veg" title="Shakahari"></span>Cappuccino <span class="special">Chef's Special</span></h3>
+          <p>Espresso ke upar doodh ki jhaag.</p>
+          <button class="add-btn" type="button" data-name="Cappuccino" data-price="149">+ Add</button></div>
+          <div class="price">₹149</div></article>
+        <article class="item" data-cat="coffee"><div class="info">
+          <h3><span class="veg" title="Shakahari"></span>Café Latte</h3>
+          <p>Doodh zyada, coffee halki.</p>
+          <button class="add-btn" type="button" data-name="Café Latte" data-price="169">+ Add</button></div>
+          <div class="price">₹169</div></article>
+        <article class="item" data-cat="coffee"><div class="info">
+          <h3><span class="veg" title="Shakahari"></span>Cold Coffee</h3>
+          <p>Barf ke saath bani thandi coffee, upar chocolate.</p>
+          <button class="add-btn" type="button" data-name="Cold Coffee" data-price="179">+ Add</button></div>
+          <div class="price">₹179</div></article>
+        <article class="item" data-cat="coffee"><div class="info">
+          <h3><span class="veg" title="Shakahari"></span>Hazelnut Latte</h3>
+          <p>Latte mein hazelnut ka swaad.</p>
+          <button class="add-btn" type="button" data-name="Hazelnut Latte" data-price="199">+ Add</button></div>
+          <div class="price">₹199</div></article>
+        <article class="item" data-cat="coffee"><div class="info">
+          <h3><span class="veg" title="Shakahari"></span>Café Mocha</h3>
+          <p>Coffee ke saath chocolate.</p>
+          <button class="add-btn" type="button" data-name="Café Mocha" data-price="219">+ Add</button></div>
+          <div class="price">₹219</div></article>
+        <article class="item" data-cat="coffee"><div class="info">
+          <h3><span class="veg" title="Shakahari"></span>Espresso</h3>
+          <p>Chhota cup, tez coffee.</p>
+          <button class="add-btn" type="button" data-name="Espresso" data-price="120">+ Add</button></div>
+          <div class="price">₹120</div></article>
+        <article class="item" data-cat="coffee"><div class="info">
+          <h3><span class="veg" title="Shakahari"></span>Kulhad Masala Chai</h3>
+          <p>Adrak-elaichi wali kadak chai, mitti ke kulhad mein.</p>
+          <button class="add-btn" type="button" data-name="Kulhad Masala Chai" data-price="99">+ Add</button></div>
+          <div class="price">₹99</div></article>
+        <article class="item" data-cat="snacks"><div class="info">
+          <h3><span class="veg" title="Shakahari"></span>Veg Grilled Sandwich</h3>
+          <p>Teen parat, hari chutney aur cheese. Saath mein chips free.</p>
+          <button class="add-btn" type="button" data-name="Veg Grilled Sandwich" data-price="129">+ Add</button></div>
+          <div class="price">₹129</div></article>
+        <article class="item" data-cat="snacks"><div class="info">
+          <h3><span class="veg" title="Shakahari"></span>Paneer Tikka Sandwich</h3>
+          <p>Masaledar paneer, shimla mirch aur mint mayo ke saath grilled.</p>
+          <button class="add-btn" type="button" data-name="Paneer Tikka Sandwich" data-price="179">+ Add</button></div>
+          <div class="price">₹179</div></article>
+        <article class="item" data-cat="snacks"><div class="info">
+          <h3><span class="veg" title="Shakahari"></span>Peri Peri Fries</h3>
+          <p>Fries par peri peri masala.</p>
+          <button class="add-btn" type="button" data-name="Peri Peri Fries" data-price="149">+ Add</button></div>
+          <div class="price">₹149</div></article>
+        <article class="item" data-cat="snacks"><div class="info">
+          <h3><span class="veg" title="Shakahari"></span>Cheese Garlic Bread</h3>
+          <p>Chaaron taraf cheese, upar lehsun-makkhan. Garam-garam hi khayein.</p>
+          <button class="add-btn" type="button" data-name="Cheese Garlic Bread" data-price="139">+ Add</button></div>
+          <div class="price">₹139</div></article>
+        <article class="item" data-cat="snacks"><div class="info">
+          <h3><span class="veg" title="Shakahari"></span>White Sauce Pasta <span class="special">Chef's Special</span></h3>
+          <p>Creamy safed sauce, sabziyaan aur upar oregano-chilli flakes.</p>
+          <button class="add-btn" type="button" data-name="White Sauce Pasta" data-price="229">+ Add</button></div>
+          <div class="price">₹229</div></article>
+        <article class="item" data-cat="snacks"><div class="info">
+          <h3><span class="veg" title="Shakahari"></span>Pahadi Maggi</h3>
+          <p>Pahadon wali style — sabzi, masala aur thoda sa makkhan upar se.</p>
+          <button class="add-btn" type="button" data-name="Pahadi Maggi" data-price="99">+ Add</button></div>
+          <div class="price">₹99</div></article>
+        <article class="item" data-cat="meetha"><div class="info">
+          <h3><span class="veg" title="Shakahari"></span>Brownie with Ice Cream</h3>
+          <p>Garam brownie par thandi vanilla ice cream aur chocolate sauce.</p>
+          <button class="add-btn" type="button" data-name="Brownie with Ice Cream" data-price="199">+ Add</button></div>
+          <div class="price">₹199</div></article>
+        <article class="item" data-cat="meetha"><div class="info">
+          <h3><span class="veg" title="Shakahari"></span>Butter Croissant</h3>
+          <p>Roz subah banta hai.</p>
+          <button class="add-btn" type="button" data-name="Butter Croissant" data-price="119">+ Add</button></div>
+          <div class="price">₹119</div></article>
+        <article class="item" data-cat="meetha"><div class="info">
+          <h3><span class="veg" title="Shakahari"></span>Choco Chip Muffin</h3>
+          <p>Naram muffin, andar chocolate ke tukde. Bachchon ki pasand.</p>
+          <button class="add-btn" type="button" data-name="Choco Chip Muffin" data-price="99">+ Add</button></div>
+          <div class="price">₹99</div></article>
+      </div>
+      <p class="menu-note">Sab cheezein shakahari hain. Jain ya bina pyaaz-lehsun chahiye toh order karte waqt bata dein, ban jayega.</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Gallery</p>
+        <h2>Café ki ek jhalak</h2>
+        <p class="lead">Asal website par aapke cafe ki photos lagengi.</p>
+      </div>
+      <div class="gal" id="gal">
+        <figure class="wide" data-cap="Humara counter — yahin se har cup banta hai"><img src="assets/barista.jpg" alt="Barista cup mein latte art banate hue doodh daal raha hai" loading="lazy" /><figcaption>Counter par latte art banta hua</figcaption></figure>
+        <figure data-cap="Cappuccino — upar se dil wali jhaag"><img src="assets/latte.jpg" alt="Lakdi ki mez par latte art wala cappuccino ka cup" loading="lazy" /><figcaption>Cappuccino, dil wali jhaag ke saath</figcaption></figure>
+        <figure data-cap="Cold coffee"><img src="assets/iced.jpg" alt="Glass mein barf wali cold coffee" loading="lazy" /><figcaption>Cold coffee</figcaption></figure>
+        <figure data-cap="Grilled sandwich aur fries ki plate"><img src="assets/sandwich.jpg" alt="Grilled sandwich, fries aur cold coffee ki plate" loading="lazy" /><figcaption>Sandwich + fries</figcaption></figure>
+        <figure data-cap="White sauce pasta, chef's special"><img src="assets/pasta.jpg" alt="Safed creamy sauce wala pasta plate mein" loading="lazy" /><figcaption>White sauce pasta</figcaption></figure>
+        <figure data-cap="Subah ka croissant aur coffee"><img src="assets/croissant.jpg" alt="Plate mein croissant aur saath mein coffee ka cup" loading="lazy" /><figcaption>Croissant + coffee</figcaption></figure>
+        <figure data-cap="Khidki ke paas wali baithak"><img src="assets/hero.jpg" alt="Café ke andar lakdi ki mezein aur garam roshni" loading="lazy" /><figcaption>Khidki wali baithak</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-sec" id="about">
+    <div class="wrap about-grid">
+      <img src="assets/interior.jpg" alt="Café ke andar lakdi ki mez-kursiyaan aur khidkiyon se aati roshni" loading="lazy" />
+      <div>
+        <p class="kicker" style="color:var(--amber-2);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;margin:0 0 8px">Humari Kahani</p>
+        <h2>Rajpur Road par<br />chhota sa cafe</h2>
+        <p>Pahadi Cup Rajpur Road par hai. Subah college ke student aate hain. Dopahar ko log laptop par kaam karte hain. Shaam ko dost baith kar baat karte hain.</p>
+        <p>Yeh kahani demo ke liye likhi gayi hai. Asal website par aapke business ki asal kahani, aapke shabd mein likhi jayegi.</p>
+        <div class="features">
+          <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.4" r="1.3" fill="#e8a33d" stroke="none"/></svg></span><div><b>Free Wi-Fi</b><span>Cafe mein Wi-Fi hai</span></div></div>
+          <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><div><b>Books corner</b><span>Kuch kitaabein rakhi hain</span></div></div>
+          <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2" stroke-linecap="round"><path d="M12 21c-4-3.5-8-6.6-8-11a8 8 0 0 1 16 0c0 4.4-4 7.5-8 11z"/><path d="M12 21V11"/><path d="M12 11c0-3 2-5 5-5 0 3-2 5-5 5zM12 13c0-3-2-5-5-5 0 3 2 5 5 5z"/></svg></span><div><b>Sab shakahari</b><span>Jain option bhi milta hai</span></div></div>
+          <div class="feat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 15.2c2.4.2 4 1.8 4.5 4.8"/></svg></span><div><b>Group booking</b><span>Birthday ya chhoti party</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT / CONTACT -->
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Aaiye Milne</p>
+        <h2>Table book karein ya kuch poochhein</h2>
+        <p class="lead">Form bhariye — aapka message WhatsApp par bhejne ke liye taiyaar ho jayega. Ya seedha neeche wale hare button se baat karein.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="info-card">
+          <div class="info-row">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber-2)" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+            <div><b>Pata</b><span>12, Rajpur Road ke paas, Dehradun, Uttarakhand<br />(yeh demo pata hai — asal site par aapka pata aur Google Maps ka link lagega)</span></div>
+          </div>
+          <div class="info-row">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber-2)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+            <div><b>Samay</b><span>Subah 9:00 – Raat 10:00, har din khula<br /><span id="openText2"></span></span></div>
+          </div>
+          <div class="info-row">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="color:var(--wa)"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.7-.81-.22-.08-.38-.12-.55.13-.16.24-.63.8-.77.96-.14.17-.29.19-.54.06-.25-.12-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.37 1 2.53.13.17 1.73 2.64 4.19 3.7.59.25 1.04.41 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg></span>
+            <div><b>WhatsApp</b><span>Order, table booking, party ki jaankari — sab ek hi number par.<br />(demo mein number nahi hai; asal site par aapka number judega)</span></div>
+          </div>
+        </div>
+        <form id="contactForm" novalidate>
+          <label>Aapka naam
+            <input name="name" type="text" placeholder="Jaise: Rahul Sharma" autocomplete="name" required />
+          </label>
+          <label>Mobile number
+            <input name="phone" type="tel" inputmode="tel" placeholder="10 ank ka number" autocomplete="tel" required />
+          </label>
+          <label>Kis baare mein baat karni hai?
+            <select name="topic">
+              <option>Table booking</option>
+              <option>Birthday / party booking</option>
+              <option>Bulk order</option>
+              <option>Kuch aur poochna hai</option>
+            </select>
+          </label>
+          <label>Message
+            <textarea name="message" placeholder="Jaise: Kal shaam 7 baje 4 logon ke liye table chahiye."></textarea>
+          </label>
+          <button class="btn btn-wa" type="submit" style="justify-content:center">WhatsApp Message Taiyaar Karein</button>
+          <p class="form-note">Demo hai, isliye message kahin bheja nahi jata — woh aapko dikhaya jayega taaki aap dekh sakein ki asal site par customer ka message kaisa aayega.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- PITCH -->
+  <section class="pitch" id="pitch">
+    <div class="wrap pitch-grid">
+      <div>
+        <p class="kicker" style="color:var(--amber);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;margin:0 0 8px">Business malikon ke liye</p>
+        <h2>Aapke café, coaching, clinic ya salon ke liye aisi hi website</h2>
+        <p>Upar jo dekha, woh namuna hai. Aapki website mein aapka naam, aapki photos, aapka menu ya services aur aapka WhatsApp number hoga — taaki customer seedha aapko message kar sake.</p>
+        <ul>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>5 page ki poori website — Home, Menu/Services, Gallery, About, Contact</li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>WhatsApp order / enquiry button har page par</li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Phone par saaf dikhegi</li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Google Maps ka link hoga</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div style="font-weight:900;letter-spacing:.1em;text-transform:uppercase;font-size:13px;margin-bottom:14px">Shuruaati daam</div>
+        <div class="amt">₹3,999</div>
+        <p>Ek baar ka kharcha. Koi mahine ki fees nahi.<br />Pehle demo dekhein, pasand aaye tabhi aage badhein.</p>
+        <button class="btn" data-wa type="button">Kartik se Baat Karein</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Pahadi Cup Café</b> — ek kalpanik café, demo ke liye banaya gaya.</span>
+    <span>Yeh ek demo website hai — Kartik Bisht dwara banayi gayi, aapke business ke liye aisi hi site ban sakti hai.</span>
+  </div>
+</footer>
+
+<button class="tray" id="tray" type="button" aria-live="polite">
+  <span id="trayCount">0 item</span><span class="total" id="trayTotal">₹0</span><span>Order bhejein →</span>
+</button>
+
+<button class="float-wa" data-wa type="button" aria-label="WhatsApp par order karein">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.7-.81-.22-.08-.38-.12-.55.13-.16.24-.63.8-.77.96-.14.17-.29.19-.54.06-.25-.12-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.37 1 2.53.13.17 1.73 2.64 4.19 3.7.59.25 1.04.41 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+  WhatsApp Order
+</button>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <h3 id="modalTitle">WhatsApp message</h3>
+    <p id="modalText"></p>
+    <div class="msg-box" id="modalMsg"></div>
+    <div class="row">
+      <button class="btn btn-wa" id="copyBtn" type="button">Message Copy Karein</button>
+      <button class="btn btn-line" id="closeBtn" type="button">Band Karein</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Badi photo">
+  <div class="sheet">
+    <img id="lbImg" src="assets/hero.jpg" alt="" />
+    <p id="lbCap" style="margin:14px 0 16px"></p>
+    <button class="btn btn-dark" id="lbClose" type="button">Band Karein</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var toast=document.getElementById('toast'), toastTimer=null;
+  function showToast(text){
+    toast.textContent=text; toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2600);
+  }
+
+  /* Open / closed right now (9:00–22:00) */
+  function openStatus(){
+    var now=new Date(), mins=now.getHours()*60+now.getMinutes();
+    var open=mins>=540 && mins<1320;
+    var dot=document.getElementById('openDot');
+    var t1=document.getElementById('openText'), t2=document.getElementById('openText2');
+    if(open){
+      dot.classList.remove('closed');
+      t1.textContent='Abhi khula hai · Raat 10 baje tak';
+      t2.textContent='Abhi khula hai — aaiye, coffee taiyaar hai.';
+    }else{
+      dot.classList.add('closed');
+      t1.textContent='Abhi band hai · Subah 9 baje khulega';
+      t2.textContent='Abhi band hai — subah 9 baje khulega.';
+    }
+  }
+  openStatus(); setInterval(openStatus,60000);
+  var floatBtn=document.querySelector('.float-wa');
+  function floatToggle(){floatBtn.classList.toggle('show',window.scrollY>520);}
+  window.addEventListener('scroll',floatToggle,{passive:true}); floatToggle();
+
+  /* Menu tabs */
+  var tabs=document.querySelectorAll('.tab'), items=document.querySelectorAll('#menuGrid .item');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      tabs.forEach(function(t){t.setAttribute('aria-selected','false');});
+      tab.setAttribute('aria-selected','true');
+      var cat=tab.getAttribute('data-cat');
+      items.forEach(function(it){
+        it.hidden = !(cat==='all' || it.getAttribute('data-cat')===cat);
+      });
+    });
+  });
+
+  /* Order tray */
+  var order={}, tray=document.getElementById('tray');
+  function orderTotals(){
+    var count=0,total=0;
+    Object.keys(order).forEach(function(k){count+=order[k].qty;total+=order[k].qty*order[k].price;});
+    return {count:count,total:total};
+  }
+  function refreshTray(){
+    var t=orderTotals();
+    document.getElementById('trayCount').textContent=t.count+(t.count===1?' item':' items');
+    document.getElementById('trayTotal').textContent='₹'+t.total;
+    tray.classList.toggle('show',t.count>0);
+  }
+  document.querySelectorAll('.add-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var name=btn.getAttribute('data-name'), price=parseInt(btn.getAttribute('data-price'),10);
+      if(!order[name]) order[name]={qty:0,price:price};
+      order[name].qty++;
+      refreshTray();
+      showToast(name+' order mein jud gaya ('+order[name].qty+')');
+    });
+  });
+
+  /* Modal */
+  var modal=document.getElementById('modal');
+  function openModal(title,text,msg){
+    document.getElementById('modalTitle').textContent=title;
+    document.getElementById('modalText').textContent=text;
+    document.getElementById('modalMsg').textContent=msg;
+    modal.classList.add('open');
+  }
+  function closeModal(){modal.classList.remove('open');}
+  document.getElementById('closeBtn').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var msg=document.getElementById('modalMsg').textContent;
+    function done(){showToast('Message copy ho gaya');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msg).then(done,function(){fallback();});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=msg;document.body.appendChild(ta);
+      ta.select();try{document.execCommand('copy');done();}catch(e){showToast('Copy nahi hua — message upar se chun kar copy karein');}
+      document.body.removeChild(ta);
+    }
+  });
+
+  var DEMO_NOTE='Yeh demo hai, isliye koi asal number nahi juda hai. Aapki website par yeh button seedha aapke WhatsApp number par khulega, message pehle se likha hua milega:';
+  function orderMessage(){
+    var t=orderTotals();
+    if(t.count===0){
+      return 'Namaste! Mujhe Pahadi Cup Café se order karna hai.\nKripya menu aur samay bata dein. Dhanyavaad!';
+    }
+    var lines=['Namaste! Mujhe Pahadi Cup Café se order karna hai:',''];
+    Object.keys(order).forEach(function(k){
+      lines.push('• '+k+' × '+order[k].qty+' — ₹'+(order[k].qty*order[k].price));
+    });
+    lines.push('','Kul: ₹'+t.total,'Kripya order pakka karke samay bata dein. Dhanyavaad!');
+    return lines.join('\n');
+  }
+  document.querySelectorAll('[data-wa]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      openModal('WhatsApp par order',DEMO_NOTE,orderMessage());
+    });
+  });
+  tray.addEventListener('click',function(){
+    openModal('Aapka order',DEMO_NOTE,orderMessage());
+  });
+
+  /* Contact form */
+  document.getElementById('contactForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target, el=f.elements;
+    var name=el.namedItem('name').value.trim(), phone=el.namedItem('phone').value.trim(),
+        topic=el.namedItem('topic').value, message=el.namedItem('message').value.trim();
+    if(!name){showToast('Apna naam likh dein');el.namedItem('name').focus();return;}
+    if(phone.replace(/\D/g,'').length<10){showToast('Sahi 10 ank ka mobile number likhein');el.namedItem('phone').focus();return;}
+    var lines=['Namaste! Main '+name+' bol raha/rahi hoon.','Baare mein: '+topic];
+    if(message)lines.push('Message: '+message);
+    lines.push('Mera number: '+phone);
+    openModal('Aapka message taiyaar hai',
+      'Demo mein message kahin bheja nahi jata. Asal website par yahi message ek tap mein café ke WhatsApp par pahunch jayega:',
+      lines.join('\n'));
+  });
+
+  /* Gallery lightbox */
+  var lb=document.getElementById('lightbox');
+  document.querySelectorAll('#gal figure').forEach(function(fig){
+    fig.setAttribute('tabindex','0'); fig.setAttribute('role','button');
+    function open(){
+      var img=fig.querySelector('img');
+      document.getElementById('lbImg').src=img.src;
+      document.getElementById('lbImg').alt=img.alt;
+      document.getElementById('lbCap').textContent=fig.getAttribute('data-cap')||'';
+      lb.classList.add('open');
+    }
+    fig.addEventListener('click',open);
+    fig.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+  });
+  document.getElementById('lbClose').addEventListener('click',function(){lb.classList.remove('open');});
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open');});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){closeModal();lb.classList.remove('open');}
+  });
+})();
+</script>
+</body>
+</html>
