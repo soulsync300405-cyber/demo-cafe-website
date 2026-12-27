@@ -62,10 +62,13 @@ async function initDb() {
     console.error("Database:", dbError);
     return;
   }
-  const local = /@(localhost|127\.0\.0\.1)[:/]/.test(DATABASE_URL);
+  const hostMatch = DATABASE_URL.match(/@([^/:?]+)/);
+  const host = hostMatch ? hostMatch[1] : "";
+  const noSsl = host === "localhost" || host === "127.0.0.1" || !host.includes(".");
+  const cleanUrl = DATABASE_URL.replace(/([?&])sslmode=[^&]*/g, "$1").replace(/[?&]$/, "");
   pool = new Pool({
-    connectionString: DATABASE_URL,
-    ssl: local ? false : { rejectUnauthorized: false },
+    connectionString: cleanUrl,
+    ssl: noSsl ? false : { rejectUnauthorized: false },
     max: 5
   });
   try {
