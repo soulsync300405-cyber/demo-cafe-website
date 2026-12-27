@@ -107,9 +107,7 @@
   footer{color:var(--muted);font-size:14.5px;padding:26px 0 10px}
   footer a{color:inherit}
 
-  .oc-pin{display:inline-flex;align-items:center;gap:8px;background:var(--paper-2);border:1.5px dashed var(--amber);
-    border-radius:999px;padding:6px 14px;font-weight:900;font-size:16px;letter-spacing:.14em}
-  .oc-pin span{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .oc-actions .btn-radd{flex:0 1 auto;padding:10px 14px;font-size:13.5px;color:var(--muted)}
   .oc-wanted{font-weight:900;font-size:16px;margin:8px 0 0}
   .oc-wanted .due{color:var(--amber-2)}
   html[data-theme="dark"] .oc-wanted .due{color:var(--amber)}
@@ -117,15 +115,20 @@
   .order-card.late .oc-wanted .due{color:#b3261e}
   html[data-theme="dark"] .order-card.late .oc-wanted .due{color:#f2b8b5}
   .pin-verify{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:flex-start}
+  .pin-verify[hidden]{display:none}
   .pin-verify input{flex:1;min-width:140px;font-size:18px;letter-spacing:.2em;text-align:center}
   .pin-verify .btn{min-height:52px}
   .pin-verify .field-error{flex-basis:100%}
   @media(max-width:560px){
     .wrap{padding:0 14px 48px}
-    .nav-in{gap:8px}
-    .brand b{font-size:16.5px}
-    .brand small{font-size:10px}
-    .back{padding:9px 12px;font-size:13.5px}
+    .nav-in{gap:6px}
+    .brand{gap:7px;min-width:0}
+    .brand .cup{width:34px;height:34px}
+    .brand b{font-size:15px}
+    .brand small{font-size:9.5px}
+    .nav-right{gap:6px}
+    .theme-toggle{width:40px;height:40px;flex:none}
+    .back{padding:8px 10px;font-size:12.5px}
     .head{padding:24px 0 4px}
     .summary{grid-template-columns:1fr 1fr}
     .summary .sum-card:last-child{grid-column:span 2}
@@ -233,6 +236,10 @@
     : '<b>Live mode.</b> Order backend se aa rahe hain. Panel PIN se khulta hai taaki order sirf cafe wale ko dikhein.';
 
   var orders=[], seen={}, firstLoad=true, soundOn=false, audioCtx=null;
+  /* Khula PIN box poll par band na ho — haalat yahan bachi rehti hai.
+     Customer ka order PIN panel par kabhi nahi dikhta; demo mode mein milan
+     ke liye woh sirf is map mein rehta hai, order list/DOM mein nahi. */
+  var openVerify={}, demoPins={};
   function beep(){
     if(!soundOn)return;
     try{
@@ -264,6 +271,9 @@
   }
   function render(){
     var list=document.getElementById('orderList');
+    var activeEl=document.activeElement;
+    var focusNum=activeEl&&activeEl.getAttribute?activeEl.getAttribute('data-pin-input'):null;
+    var focusPos=focusNum&&typeof activeEl.selectionStart==='number'?activeEl.selectionStart:null;
     var today=orders.filter(isToday);
     var live=today.filter(function(o){return o.status!=='radd';});
     document.getElementById('sumCount').textContent=today.length;
@@ -300,61 +310,114 @@
       }).join('');
       var done=o.status==='de-diya'||o.status==='radd';
       function act(status,label,cls){
-        if(o.status===status)return '';
         return '<button class="btn '+cls+'" type="button" data-status="'+status+'" data-num="'+esc(o.number)+'">'+label+'</button>';
       }
+      /* Button haalat ke hisab se hi: aage ka kadam bada, Radd chhota.
+         De diya sirf Taiyaar par, PIN milan ke saath. */
+      var actionsHtml='';
+      if(o.status==='naya')actionsHtml=act('ban-raha-hai','Ban raha hai','btn-amber')+act('taiyaar','Taiyaar','btn-dark')+act('radd','Radd','btn-line btn-radd');
+      else if(o.status==='ban-raha-hai')actionsHtml=act('taiyaar','Taiyaar','btn-dark')+act('radd','Radd','btn-line btn-radd');
+      else if(o.status==='taiyaar')actionsHtml='<button class="btn btn-amber" type="button" data-give="'+esc(o.number)+'">De diya (PIN milayein)</button>'+act('radd','Radd','btn-line btn-radd');
+      var verifyState=openVerify[o.number]||null;
       return '<article class="order-card'+(fresh?' fresh':'')+(done?' done':'')+(late?' late':'')+'">'+
         '<div class="oc-head"><span class="oc-num">'+esc(o.number)+'</span>'+
         '<span class="status-tag '+esc(o.status||'naya')+'">'+esc(STATUS_LABEL[o.status]||o.status||'Naya')+'</span></div>'+
         '<div class="oc-when">'+esc(orderWhen(o))+'</div>'+
         '<p class="oc-meta"><b>'+esc(o.name)+'</b>'+(o.phone?' · '+esc(o.phone):'')+'<br>'+typeLine+'</p>'+
         wantedHtml+
-        (o.pin?'<p style="margin:10px 0 0"><span class="oc-pin"><span>Order PIN</span>'+esc(o.pin)+'</span></p>':'')+
         '<div class="oc-items">'+items+'<div class="oc-total"><span>Kul yog</span><span>₹'+o.total+'</span></div></div>'+
         (o.note?'<p class="oc-note"><b>Khaas baat:</b> '+esc(o.note)+'</p>':'')+
-        '<div class="oc-actions">'+
-          act('ban-raha-hai','Ban raha hai','btn-amber')+
-          act('taiyaar','Taiyaar','btn-dark')+
-          (done?'':'<button class="btn btn-line" type="button" data-give="'+esc(o.number)+'">De diya (PIN milayein)</button>')+
-          act('radd','Radd','btn-line')+
-        '</div>'+
-        '<div class="pin-verify" id="verify-'+esc(o.number)+'" hidden>'+
-          '<input type="text" inputmode="numeric" maxlength="4" placeholder="Customer ka PIN" aria-label="Customer ka order PIN" />'+
-          '<button class="btn btn-amber" type="button" data-verify="'+esc(o.number)+'">PIN mila kar de dein</button>'+
-          '<span class="field-error" role="alert"></span>'+
-        '</div></article>';
+        (actionsHtml?'<div class="oc-actions">'+actionsHtml+'</div>':'')+
+        (o.status==='taiyaar'
+          ? '<div class="pin-verify" id="verify-'+esc(o.number)+'"'+(verifyState?'':' hidden')+'>'+
+            '<input type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Customer ka PIN" aria-label="Customer ka order PIN" data-pin-input="'+esc(o.number)+'" value="'+esc(verifyState?verifyState.value:'')+'"'+(verifyState&&verifyState.error?' aria-invalid="true"':'')+' />'+
+            '<button class="btn btn-amber" type="button" data-verify="'+esc(o.number)+'">PIN mila kar de dein</button>'+
+            '<span class="field-error'+(verifyState&&verifyState.error?' show':'')+'" role="alert">'+esc(verifyState?verifyState.error:'')+'</span>'+
+            '</div>'
+          : '')+
+        '</article>';
     }).join('');
     list.querySelectorAll('[data-status]').forEach(function(b){
       b.addEventListener('click',function(){setStatus(b.getAttribute('data-num'),b.getAttribute('data-status'));});
     });
     list.querySelectorAll('[data-give]').forEach(function(b){
       b.addEventListener('click',function(){
-        var box=document.getElementById('verify-'+b.getAttribute('data-give'));
-        if(box){box.hidden=!box.hidden;if(!box.hidden)box.querySelector('input').focus();}
+        var num=b.getAttribute('data-give');
+        if(openVerify[num])delete openVerify[num];
+        else openVerify[num]={value:'',error:''};
+        render();
+        var box=document.getElementById('verify-'+num);
+        if(box&&!box.hidden)box.querySelector('input').focus();
       });
     });
+    list.querySelectorAll('[data-pin-input]').forEach(function(input){
+      input.addEventListener('input',function(){
+        var num=input.getAttribute('data-pin-input');
+        if(!openVerify[num])openVerify[num]={value:'',error:''};
+        openVerify[num].value=input.value.replace(/\D/g,'').slice(0,4);
+        if(input.value!==openVerify[num].value)input.value=openVerify[num].value;
+      });
+      input.addEventListener('keydown',function(e){
+        if(e.key==='Enter'){
+          e.preventDefault();
+          var btn=list.querySelector('[data-verify="'+input.getAttribute('data-pin-input')+'"]');
+          if(btn)btn.click();
+        }
+      });
+    });
+    function pinError(num,msg){
+      if(!openVerify[num])openVerify[num]={value:'',error:''};
+      openVerify[num].error=msg;
+      render();
+      var box=document.getElementById('verify-'+num);
+      if(box){
+        var input=box.querySelector('input');
+        input.classList.remove('shake');void input.offsetWidth;input.classList.add('shake');
+        input.focus();input.select();
+      }
+    }
     list.querySelectorAll('[data-verify]').forEach(function(b){
       b.addEventListener('click',function(){
         var num=b.getAttribute('data-verify');
         var box=document.getElementById('verify-'+num);
-        var input=box.querySelector('input'), err=box.querySelector('.field-error');
-        var entered=input.value.trim();
-        var ord=orders.filter(function(o){return o.number===num;})[0];
-        if(!entered||(ord&&ord.pin&&entered!==String(ord.pin))){
-          err.textContent='PIN sahi nahi hai — customer se receipt wala PIN poochh kar dobara daalein';
-          err.classList.add('show');
-          input.setAttribute('aria-invalid','true');
-          input.classList.remove('shake');void input.offsetWidth;input.classList.add('shake');
-          input.focus();return;
+        var entered=box.querySelector('input').value.trim();
+        if(!openVerify[num])openVerify[num]={value:entered,error:''};
+        openVerify[num].value=entered;
+        if(!entered){pinError(num,'Customer se PIN poochh kar daalein');return;}
+        if(demoMode&&demoPins[num]&&entered!==String(demoPins[num])){
+          pinError(num,'PIN galat hai, customer se dobara poochhein');return;
         }
-        err.textContent='';err.classList.remove('show');input.removeAttribute('aria-invalid');
-        setStatus(num,'de-diya',entered);
+        openVerify[num].error='';
+        /* Live mode mein milan backend peeche se karta hai — panel ko asal
+           PIN pata hi nahi hota. Galat ho toh error yahi box mein dikhega. */
+        setStatus(num,'de-diya',entered,function(){
+          delete openVerify[num];
+          showToast('PIN mil gaya — order de diya');
+        },function(msg){
+          pinError(num,msg==='backend'
+            ? 'Backend se jud nahi pa raha — thodi der mein dobara koshish karein'
+            : 'PIN galat hai, customer se dobara poochhein');
+        });
       });
     });
     orders.forEach(function(o){seen[o.number]=1;});
     firstLoad=false;
+    if(focusNum){
+      var focusBox=document.getElementById('verify-'+focusNum);
+      if(focusBox&&!focusBox.hidden){
+        var focusInput=focusBox.querySelector('input');
+        focusInput.focus();
+        if(focusPos!==null){try{focusInput.setSelectionRange(focusPos,focusPos);}catch(e){}}
+      }
+    }
   }
   function arrive(newOrders){
+    /* Order PIN panel ki list/DOM mein kabhi na aaye. Demo mode mein milan
+       ke liye alag map mein rakho; live mode mein backend hi milata hai. */
+    newOrders.forEach(function(o){
+      if(o.pin&&demoMode)demoPins[o.number]=String(o.pin);
+      delete o.pin;
+    });
     var before={}; orders.forEach(function(o){before[o.number]=1;});
     var fresh=newOrders.filter(function(o){return !before[o.number]&&o.status==='naya';});
     orders=newOrders;
@@ -384,7 +447,7 @@
       });
   }
   function load(){ if(demoMode)loadDemo(); else loadLive(); }
-  function setStatus(number,status,orderPin){
+  function setStatus(number,status,orderPin,onOk,onErr){
     if(demoMode){
       var all=[];
       try{all=JSON.parse(localStorage.getItem('pahadi-orders')||'[]');}catch(e){all=[];}
@@ -396,7 +459,7 @@
       }catch(e){}
       try{new BroadcastChannel('pahadi-orders').postMessage({type:'status',number:number});}catch(e){}
       loadDemo();
-      showToast(number+' — '+STATUS_LABEL[status]);
+      if(onOk)onOk();else showToast(number+' — '+STATUS_LABEL[status]);
       return;
     }
     fetch(ORDER_API_URL.replace(/\/$/,'')+'/api/orders/'+encodeURIComponent(number)+'/status',{
@@ -404,10 +467,14 @@
       body:JSON.stringify({status:status,orderPin:orderPin||''})
     }).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
       .then(function(x){
-        if(x.ok){loadLive();showToast(number+' — '+STATUS_LABEL[status]);}
+        if(x.ok){loadLive();if(onOk)onOk();else showToast(number+' — '+STATUS_LABEL[status]);}
+        else if(onErr)onErr(x.d&&x.d.error);
         else showToast((x.d&&x.d.error)||'Status nahi badla');
       })
-      .catch(function(){showToast('Status nahi badla — backend se jud nahi pa raha');});
+      .catch(function(){
+        if(onErr)onErr('backend');
+        else showToast('Status nahi badla — backend se jud nahi pa raha');
+      });
   }
 
   var pollTimer=null;
