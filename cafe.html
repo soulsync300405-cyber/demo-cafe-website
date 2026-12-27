@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#0f2c1f" />
+<meta name="author" content="Kartik Bisht" />
+<meta name="copyright" content="© 2026 Kartik Bisht" />
+<meta name="robots" content="noindex" />
+<script>(function(){var t=null;try{t=localStorage.getItem('pahadi-theme');}catch(e){}if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="icon" href="data:," />
+<title>Cafe Panel — Pahadi Cup Café (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&display=swap" rel="stylesheet" />
+<style>
+  :root{--green:#173d2c;--green-2:#0f2c1f;--amber:#e8a33d;--amber-2:#c97f1e;--wa:#1faa55;
+    --ease-out:cubic-bezier(.22,1,.36,1);--dur:260ms}
+  html[data-theme="light"]{color-scheme:light;--paper:#faf6ee;--paper-2:#f1e9d8;--ink:#221a12;--muted:#655542;--card:#fffdf7;--line:#e0d2b6}
+  html[data-theme="dark"]{color-scheme:dark;--paper:#141a16;--paper-2:#1a221c;--ink:#f2ead9;--muted:#bcb096;--card:#1d2620;--line:#35463c}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"DM Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;
+    transition:background-color var(--dur) var(--ease-out),color var(--dur) var(--ease-out)}
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px 60px}
+  h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.12;margin:0}
+  button{font:inherit;cursor:pointer}
+  .demo-banner{background:var(--amber);color:#2b1a02;text-align:center;padding:10px 16px;font-weight:700;font-size:14.5px}
+  .demo-banner .tag{display:inline-block;background:#2b1a02;color:var(--amber);border-radius:999px;padding:1px 10px;font-size:12px;letter-spacing:.08em;margin-right:8px}
+  header.nav{background:var(--green-2);color:#f5eedd}
+  html[data-theme="light"] header.nav{background:rgba(250,246,238,.92);color:var(--ink);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-height:44px}
+  .brand .cup{width:38px;height:38px;border-radius:11px;background:var(--amber);display:grid;place-items:center;flex:none}
+  .brand b{font-family:"DM Serif Display",serif;font-weight:400;font-size:20px;white-space:nowrap}
+  .brand small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#cdbd97}
+  html[data-theme="light"] .brand small{color:var(--muted)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .theme-toggle{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);
+    border:1.5px solid rgba(245,238,221,.4);color:#f5eedd;transition:transform var(--dur) var(--ease-out)}
+  html[data-theme="light"] .theme-toggle{background:rgba(201,127,30,.10);border-color:var(--line);color:var(--amber-2)}
+  .theme-toggle:active{transform:scale(.93)}
+  .theme-toggle .icon-sun{display:none}
+  html[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+  html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+  .back{white-space:nowrap;color:inherit;text-decoration:none;font-weight:700;border:1.5px solid rgba(245,238,221,.45);
+    border-radius:999px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
+  html[data-theme="light"] .back{border-color:var(--line)}
+  .head{padding:34px 0 8px}
+  .kicker{color:var(--amber-2);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;margin:0 0 8px}
+  html[data-theme="dark"] .kicker{color:var(--amber)}
+  h1{font-size:clamp(32px,6vw,46px)}
+  .lead{color:var(--muted);font-size:16.5px;max-width:640px}
+  .mode-note{border:1.5px dashed var(--amber);border-radius:16px;padding:14px 16px;margin:18px 0;font-size:15px;background:color-mix(in srgb,var(--amber) 9%,var(--card))}
+  .summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0}
+  @media(max-width:560px){.summary{grid-template-columns:1fr 1fr}.back{padding:10px 12px;font-size:14px}.brand b{font-size:17px}}
+  .sum-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+  .sum-card span{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .sum-card b{display:block;font-size:27px;margin-top:2px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 18px}
+  .live-dot{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px}
+  .live-dot i{width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.5);animation:pulse 2.2s ease-out infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:999px;padding:12px 20px;
+    font-weight:700;font-size:15.5px;min-height:48px;text-decoration:none;justify-content:center;
+    transition:transform var(--dur) var(--ease-out),background-color var(--dur) var(--ease-out)}
+  .btn:active{transform:scale(.97)}
+  .btn-amber{background:var(--amber);color:#2b1a02}
+  .btn-line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+  .btn-dark{background:var(--green);color:#f5eedd}
+  .pin-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;max-width:440px;margin-top:22px}
+  label{font-weight:700;font-size:15px;display:grid;gap:6px}
+  input{font:inherit;font-size:16px;padding:13px 15px;border:1.5px solid var(--line);border-radius:13px;
+    background:var(--card);color:var(--ink);min-height:50px;width:100%}
+  input:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
+  input[aria-invalid="true"]{border-color:#b3261e}
+  .field-error{display:none;color:#b3261e;font-size:14px;font-weight:600}
+  html[data-theme="dark"] .field-error{color:#f2b8b5}
+  .field-error.show{display:block}
+  .shake{animation:shakeX 320ms var(--ease-out)}
+  @keyframes shakeX{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}90%{transform:translateX(2px)}}
+  .orders{display:grid;gap:14px}
+  .order-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;
+    transition:border-color var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out)}
+  .order-card.fresh{border-color:var(--amber);box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 35%,transparent)}
+  .order-card.done{opacity:.62}
+  .oc-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+  .oc-num{font-weight:900;font-size:17px}
+  .oc-when{color:var(--muted);font-size:13.5px}
+  .status-tag{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px;background:var(--paper-2);color:var(--ink)}
+  .status-tag.naya{background:var(--amber);color:#2b1a02}
+  .status-tag.ban-raha-hai{background:#f59e0b;color:#2b1a02}
+  .status-tag.taiyaar{background:var(--wa);color:#fff}
+  .status-tag.radd{background:#b3261e;color:#fff}
+  .oc-meta{color:var(--muted);font-size:14.5px;margin:8px 0}
+  .oc-meta b{color:var(--ink)}
+  .oc-items{margin:10px 0;padding:12px 14px;background:var(--paper-2);border-radius:14px;font-size:15px}
+  .oc-items div{display:flex;justify-content:space-between;gap:14px;padding:3px 0}
+  .oc-total{display:flex;justify-content:space-between;font-weight:900;font-size:17px;margin-top:8px}
+  .oc-note{font-size:14.5px;margin-top:8px}
+  .oc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .oc-actions .btn{min-height:46px;padding:10px 16px;font-size:14.5px;flex:1}
+  .empty{text-align:center;color:var(--muted);padding:38px 16px;border:1.5px dashed var(--line);border-radius:20px;font-size:16px}
+  .toast{position:fixed;left:50%;transform:translate(-50%,-160%);top:14px;z-index:90;background:var(--ink);color:var(--paper);
+    border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;transition:transform .3s;max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+  footer{color:var(--muted);font-size:14.5px;padding:26px 0 10px}
+  footer a{color:inherit}
+  @media(prefers-reduced-motion:reduce){.live-dot i,.shake{animation:none!important}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo-banner"><span class="tag">DEMO</span>Yeh cafe wale ki taraf ka demo panel hai — asal cafe mein order yahin live dikhega.</div>
+<header class="nav">
+  <div class="wrap" style="padding-bottom:0">
+    <div class="nav-in">
+      <a class="brand" href="index.html" aria-label="Pahadi Cup Café — home">
+        <span class="cup" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2b1a02" stroke-width="2" stroke-linecap="round"><path d="M4 9h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1-1 1.4-1 2.4M12 3c0 1-1 1.4-1 2.4"/></svg></span>
+        <span><b>Pahadi Cup Café</b><small>Cafe Panel</small></span>
+      </a>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Light mode karein" aria-pressed="false" title="Dark / light mode">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+        </button>
+        <a class="back" href="index.html">Website par wapas</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Cafe Panel</p>
+      <h1>Live order yahan dikhenge</h1>
+      <p class="lead">Customer website se order place karega, woh seedha is panel par aayega. Status badalte jaiye — ban raha hai, taiyaar, de diya.</p>
+    </div>
+
+    <div class="mode-note" id="modeNote"></div>
+
+    <form class="pin-card" id="pinCard" novalidate hidden>
+      <h2 style="font-size:26px;margin-bottom:8px">Cafe PIN daalein</h2>
+      <p style="color:var(--muted);margin:0 0 16px">Order sirf cafe wale ko dikhne chahiye, isliye PIN zaroori hai. PIN is tab mein hi rehta hai (sessionStorage), kahin save nahi hota.</p>
+      <label>Cafe PIN
+        <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN likhein" aria-describedby="errPin" />
+        <span class="field-error" id="errPin" role="alert"></span>
+      </label>
+      <button class="btn btn-amber" type="submit" style="width:100%;margin-top:16px">Panel Kholein</button>
+    </form>
+
+    <div id="panel" hidden>
+      <div class="summary">
+        <div class="sum-card"><span>Aaj ke order</span><b id="sumCount">0</b></div>
+        <div class="sum-card"><span>Aaj ki kul rakam</span><b id="sumTotal">₹0</b></div>
+        <div class="sum-card"><span>Naye order</span><b id="sumNew">0</b></div>
+      </div>
+      <div class="toolbar">
+        <span class="live-dot"><i></i><span id="liveText">Live hai — naya order apne aap dikhega</span></span>
+        <button class="btn btn-line" id="soundBtn" type="button" aria-pressed="false">Awaaz: band</button>
+        <button class="btn btn-line" id="refreshBtn" type="button">Abhi refresh karein</button>
+        <button class="btn btn-line" id="lockBtn" type="button" hidden>Panel band karein</button>
+      </div>
+      <div class="orders" id="orderList"></div>
+    </div>
+
+    <footer>
+      <span><b>Pahadi Cup Café</b> — ek kalpanik café, demo ke liye banaya gaya. © 2026 Kartik Bisht ·
+      <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a> · <a href="licence.html">Licence</a></span>
+    </footer>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  /* Backend deploy hone par yahan uska URL bhar dein (index.html mein bhi wahi).
+     Khaali hai toh demo mode: isi device par website se kiye gaye order dikhte hain. */
+  var ORDER_API_URL='';
+  var STATUS_LABEL={'naya':'Naya','ban-raha-hai':'Ban raha hai','taiyaar':'Taiyaar','de-diya':'De diya','radd':'Radd'};
+  var toast=document.getElementById('toast'),toastTimer=null;
+  function showToast(text){toast.textContent=text;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');},2800);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+  var themeBtn=document.getElementById('themeToggle');
+  function applyTheme(t,save){
+    document.documentElement.setAttribute('data-theme',t);
+    themeBtn.setAttribute('aria-pressed',t==='dark'?'true':'false');
+    themeBtn.setAttribute('aria-label',t==='dark'?'Light mode karein':'Dark mode karein');
+    if(save){try{localStorage.setItem('pahadi-theme',t);}catch(e){}}
+  }
+  applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light',false);
+  themeBtn.addEventListener('click',function(){
+    applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true);
+  });
+
+  var demoMode=!ORDER_API_URL;
+  var modeNote=document.getElementById('modeNote');
+  modeNote.innerHTML=demoMode
+    ? '<b>Demo mode chal raha hai.</b> Backend abhi live nahi hai, isliye is panel mein <b>isi device</b> par website se kiye gaye order dikhte hain — dusre tab mein order karte hi yahan live aa jayega. Backend deploy hote hi order kisi bhi phone se seedha yahan aayenge, aur panel PIN se khulega.'
+    : '<b>Live mode.</b> Order backend se aa rahe hain. Panel PIN se khulta hai taaki order sirf cafe wale ko dikhein.';
+
+  var orders=[], seen={}, firstLoad=true, soundOn=false, audioCtx=null;
+  function beep(){
+    if(!soundOn)return;
+    try{
+      audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.frequency.value=880;o.type='sine';
+      g.gain.setValueAtTime(.12,audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.45);
+      o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.5);
+    }catch(e){}
+  }
+  document.getElementById('soundBtn').addEventListener('click',function(){
+    soundOn=!soundOn;
+    this.textContent='Awaaz: '+(soundOn?'chalu':'band');
+    this.setAttribute('aria-pressed',soundOn?'true':'false');
+    if(soundOn)beep();
+  });
+
+  function orderWhen(o){
+    if(o.when)return o.when;
+    if(o.createdAt)return new Date(o.createdAt).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'numeric',minute:'2-digit',hour12:true});
+    return '';
+  }
+  function isToday(o){
+    var d=o.createdAt?new Date(o.createdAt):null;
+    if(!d)return true; /* demo order aaj ke hi hote hain is device par */
+    var n=new Date();
+    return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate();
+  }
+  function render(){
+    var list=document.getElementById('orderList');
+    var today=orders.filter(isToday);
+    var live=today.filter(function(o){return o.status!=='radd';});
+    document.getElementById('sumCount').textContent=today.length;
+    document.getElementById('sumTotal').textContent='₹'+live.reduce(function(s,o){return s+(o.total||0);},0);
+    document.getElementById('sumNew').textContent=orders.filter(function(o){return o.status==='naya';}).length;
+    if(orders.length===0){
+      list.innerHTML='<div class="empty">Abhi koi order nahi aaya hai.<br>Website se order place hote hi woh yahan dikhega.</div>';
+      return;
+    }
+    list.innerHTML=orders.map(function(o){
+      var fresh=!firstLoad&&!seen[o.number];
+      var typeLine=o.type==='dinein'
+        ? 'Dine-in — cafe mein baith kar'+(o.table?' · Table '+esc(o.table):'')+(o.people?' · '+esc(o.people)+' log':'')
+        : 'Pickup — cafe se le jayenge'+(o.time?' · Aane ka samay '+esc(o.time):'');
+      var items=(o.items||[]).map(function(it){
+        return '<div><span>'+esc(it.name)+' × '+it.qty+'</span><span>₹'+(it.price*it.qty)+'</span></div>';
+      }).join('');
+      var done=o.status==='de-diya'||o.status==='radd';
+      function act(status,label,cls){
+        if(o.status===status)return '';
+        return '<button class="btn '+cls+'" type="button" data-status="'+status+'" data-num="'+esc(o.number)+'">'+label+'</button>';
+      }
+      return '<article class="order-card'+(fresh?' fresh':'')+(done?' done':'')+'">'+
+        '<div class="oc-head"><span class="oc-num">'+esc(o.number)+'</span>'+
+        '<span class="status-tag '+esc(o.status||'naya')+'">'+esc(STATUS_LABEL[o.status]||o.status||'Naya')+'</span></div>'+
+        '<div class="oc-when">'+esc(orderWhen(o))+'</div>'+
+        '<p class="oc-meta"><b>'+esc(o.name)+'</b>'+(o.phone?' · '+esc(o.phone):'')+'<br>'+typeLine+'</p>'+
+        '<div class="oc-items">'+items+'<div class="oc-total"><span>Kul yog</span><span>₹'+o.total+'</span></div></div>'+
+        (o.note?'<p class="oc-note"><b>Khaas baat:</b> '+esc(o.note)+'</p>':'')+
+        '<div class="oc-actions">'+
+          act('ban-raha-hai','Ban raha hai','btn-amber')+
+          act('taiyaar','Taiyaar','btn-dark')+
+          act('de-diya','De diya','btn-line')+
+          act('radd','Radd','btn-line')+
+        '</div></article>';
+    }).join('');
+    list.querySelectorAll('[data-status]').forEach(function(b){
+      b.addEventListener('click',function(){setStatus(b.getAttribute('data-num'),b.getAttribute('data-status'));});
+    });
+    orders.forEach(function(o){seen[o.number]=1;});
+    firstLoad=false;
+  }
+  function arrive(newOrders){
+    var before={}; orders.forEach(function(o){before[o.number]=1;});
+    var fresh=newOrders.filter(function(o){return !before[o.number]&&o.status==='naya';});
+    orders=newOrders;
+    render();
+    if(fresh.length&&!firstLoad){beep();showToast('Naya order aaya hai — '+fresh[0].number);}
+  }
+
+  function loadDemo(){
+    var all=[];
+    try{all=JSON.parse(localStorage.getItem('pahadi-orders')||'[]');}catch(e){all=[];}
+    if(!all.length){
+      try{var last=JSON.parse(localStorage.getItem('pahadi-last-order')||'null');if(last)all=[last];}catch(e){}
+    }
+    all.forEach(function(o){if(!o.status)o.status='naya';});
+    arrive(all);
+  }
+  function pin(){try{return sessionStorage.getItem('pahadi-cafe-pin')||'';}catch(e){return '';}}
+  function loadLive(){
+    fetch(ORDER_API_URL.replace(/\/$/,'')+'/api/orders',{headers:{'X-Cafe-Pin':pin()}})
+      .then(function(r){
+        if(r.status===401){lockPanel('PIN galat hai — dobara daalein');throw new Error('pin');}
+        return r.json();
+      })
+      .then(function(data){arrive(data.orders||[]);})
+      .catch(function(e){
+        if(e.message!=='pin')document.getElementById('liveText').textContent='Backend se jud nahi pa raha — dobara koshish ho rahi hai';
+      });
+  }
+  function load(){ if(demoMode)loadDemo(); else loadLive(); }
+  function setStatus(number,status){
+    if(demoMode){
+      var all=[];
+      try{all=JSON.parse(localStorage.getItem('pahadi-orders')||'[]');}catch(e){all=[];}
+      all.forEach(function(o){if(o.number===number)o.status=status;});
+      try{
+        localStorage.setItem('pahadi-orders',JSON.stringify(all));
+        var last=JSON.parse(localStorage.getItem('pahadi-last-order')||'null');
+        if(last&&last.number===number){last.status=status;localStorage.setItem('pahadi-last-order',JSON.stringify(last));}
+      }catch(e){}
+      try{new BroadcastChannel('pahadi-orders').postMessage({type:'status',number:number});}catch(e){}
+      loadDemo();
+      showToast(number+' — '+STATUS_LABEL[status]);
+      return;
+    }
+    fetch(ORDER_API_URL.replace(/\/$/,'')+'/api/orders/'+encodeURIComponent(number)+'/status',{
+      method:'PATCH',headers:{'Content-Type':'application/json','X-Cafe-Pin':pin()},
+      body:JSON.stringify({status:status})
+    }).then(function(r){return r.json();}).then(function(){loadLive();showToast(number+' — '+STATUS_LABEL[status]);})
+      .catch(function(){showToast('Status nahi badla — backend se jud nahi pa raha');});
+  }
+
+  var pollTimer=null;
+  function startPanel(){
+    document.getElementById('pinCard').hidden=true;
+    document.getElementById('panel').hidden=false;
+    document.getElementById('lockBtn').hidden=demoMode;
+    load();
+    clearInterval(pollTimer);
+    pollTimer=setInterval(load,3000);
+  }
+  function lockPanel(msg){
+    try{sessionStorage.removeItem('pahadi-cafe-pin');}catch(e){}
+    clearInterval(pollTimer);
+    document.getElementById('panel').hidden=true;
+    document.getElementById('pinCard').hidden=false;
+    if(msg)showToast(msg);
+  }
+  document.getElementById('lockBtn').addEventListener('click',function(){lockPanel('Panel band ho gaya');});
+  document.getElementById('refreshBtn').addEventListener('click',load);
+  document.getElementById('pinCard').addEventListener('submit',function(e){
+    e.preventDefault();
+    var input=document.getElementById('pinInput'), err=document.getElementById('errPin');
+    var value=input.value.trim();
+    if(!value){
+      err.textContent='PIN likh dein';err.classList.add('show');
+      input.setAttribute('aria-invalid','true');
+      input.classList.remove('shake');void input.offsetWidth;input.classList.add('shake');
+      input.focus();return;
+    }
+    err.textContent='';err.classList.remove('show');input.removeAttribute('aria-invalid');
+    try{sessionStorage.setItem('pahadi-cafe-pin',value);}catch(err2){}
+    input.value='';
+    startPanel();
+  });
+
+  if(demoMode){
+    startPanel();
+    window.addEventListener('storage',function(e){
+      if(e.key==='pahadi-orders'||e.key==='pahadi-last-order')loadDemo();
+    });
+    try{
+      var ch=new BroadcastChannel('pahadi-orders');
+      ch.onmessage=function(){loadDemo();};
+    }catch(e){}
+  }else if(pin()){
+    startPanel();
+  }else{
+    document.getElementById('pinCard').hidden=false;
+  }
+})();
+</script>
+</body>
+</html>

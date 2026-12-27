@@ -503,6 +503,85 @@
     .nav .btn{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;justify-content:center;font-size:0;gap:0}
     .brand b{font-size:19px}
   }
+
+  /* order + receipt */
+  [hidden]{display:none!important}
+  .order-sheet{max-width:560px}
+  .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .sheet-head h3{margin:0}
+  .sheet-close{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--line);
+    background:var(--card);color:var(--ink);font-size:20px;line-height:1;display:grid;place-items:center}
+  .sheet-close:active{transform:scale(.93)}
+  .order-steps{display:flex;gap:8px;margin:14px 0 18px}
+  .order-steps span{flex:1;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:.04em;
+    padding:8px 4px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted)}
+  .order-steps span.on{background:var(--amber);border-color:var(--amber);color:#2b1a02}
+  .cart-list{display:grid;gap:10px}
+  .cart-row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:12px 14px}
+  .cart-row .ci{flex:1;min-width:0}
+  .cart-row .ci b{display:block;font-size:15.5px}
+  .cart-row .ci span{color:var(--muted);font-size:13.5px}
+  .qty{display:flex;align-items:center;gap:6px;flex:none}
+  .qty button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--amber-2);
+    background:transparent;color:var(--amber-2);font-size:20px;font-weight:900;line-height:1;display:grid;place-items:center}
+  html[data-theme="dark"] .qty button{border-color:var(--amber);color:var(--amber)}
+  .qty button:active{transform:scale(.92)}
+  .qty b{min-width:24px;text-align:center;font-size:16px}
+  .cart-row .amt{font-weight:900;min-width:58px;text-align:right}
+  .cart-empty{text-align:center;color:var(--muted);padding:22px 10px;border:1.5px dashed var(--line);border-radius:16px}
+  .order-total{display:flex;justify-content:space-between;align-items:center;margin:16px 0 4px;
+    padding:14px 16px;border-radius:16px;background:var(--paper-2);font-size:17px;font-weight:800}
+  .order-total b{font-size:21px}
+  .delivery-note{color:var(--muted);font-size:14px;margin:10px 2px 16px}
+  .order-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .order-actions .btn{flex:1;justify-content:center;min-height:52px}
+  .order-form{display:grid;gap:14px}
+  .order-form textarea{min-height:76px}
+  .type-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:480px){.type-grid{grid-template-columns:1fr}}
+  .type-card{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:16px;
+    padding:14px;background:var(--card);cursor:pointer;font-weight:700}
+  .type-card input{width:22px;height:22px;min-height:22px;flex:none;margin-top:2px;accent-color:var(--amber-2)}
+  .type-card small{display:block;color:var(--muted);font-weight:500;font-size:13.5px;margin-top:2px}
+  .type-card.sel{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 13%,var(--card))}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:480px){.two-col{grid-template-columns:1fr}}
+  .opt{color:var(--muted);font-weight:500;font-size:13px}
+  .receipt{background:var(--card);border:1.5px dashed var(--line);border-radius:18px;padding:22px 20px;color:var(--ink)}
+  .receipt .r-head{text-align:center;border-bottom:1.5px dashed var(--line);padding-bottom:14px;margin-bottom:14px}
+  .receipt .r-cafe{font-family:"DM Serif Display",Georgia,serif;font-size:27px;line-height:1.15}
+  .receipt .r-demo{display:inline-block;margin-top:7px;background:var(--amber);color:#2b1a02;font-weight:900;
+    font-size:11.5px;letter-spacing:.09em;border-radius:999px;padding:2px 11px}
+  .receipt .r-sub{color:var(--muted);font-size:13.5px;margin-top:7px}
+  .receipt .r-meta{display:grid;gap:5px;font-size:14.5px;margin-bottom:14px}
+  .receipt .r-meta div{display:flex;justify-content:space-between;gap:16px}
+  .receipt .r-meta span{color:var(--muted)}
+  .receipt .r-meta b{text-align:right}
+  .receipt table{width:100%;border-collapse:collapse;font-size:14.5px}
+  .receipt th{text-align:left;color:var(--muted);font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+    padding:8px 0;border-top:1.5px dashed var(--line);border-bottom:1px solid var(--line)}
+  .receipt td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .receipt th:last-child,.receipt td:last-child{text-align:right;white-space:nowrap}
+  .receipt .r-total{display:flex;justify-content:space-between;font-size:19px;font-weight:900;
+    padding:14px 0 4px}
+  .receipt .r-note{color:var(--muted);font-size:13.5px;margin-top:10px;text-align:center}
+  .receipt .r-counter{margin-top:14px;text-align:center;font-weight:800;background:var(--paper-2);
+    border-radius:12px;padding:12px 14px;font-size:15px}
+  .last-order-btn{margin-top:16px;min-height:48px}
+  .menu-sec .last-order-btn{border-color:rgba(245,238,221,.5);color:#f5eedd}
+  html[data-theme="light"] .menu-sec .last-order-btn{border-color:#c9b891;color:var(--ink)}
+  @media print{
+    body>*{display:none!important}
+    #orderModal{display:block!important;position:static;background:#fff;padding:0;opacity:1!important}
+    #orderModal .sheet{box-shadow:none;border:none;max-width:100%;max-height:none;overflow:visible;
+      background:#fff;color:#111;padding:0;transform:none!important;opacity:1!important}
+    #orderModal .sheet-head,#orderModal .order-steps,#orderModal .order-actions,
+    #orderModal .wa-msg-wrap{display:none!important}
+    #orderModal .receipt{border:1.5px dashed #999;background:#fff;color:#111}
+    #orderModal .receipt .r-sub,#orderModal .receipt .r-meta span,
+    #orderModal .receipt th,#orderModal .receipt .r-note{color:#444}
+  }
 </style>
 </head>
 <body>
@@ -523,9 +602,9 @@
       <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>
       <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
     </button>
-    <button class="btn btn-wa" data-wa type="button" aria-label="WhatsApp Order">
+    <button class="btn btn-wa" data-wa type="button" aria-label="Order karein">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.7-.81-.22-.08-.38-.12-.55.13-.16.24-.63.8-.77.96-.14.17-.29.19-.54.06-.25-.12-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.37 1 2.53.13.17 1.73 2.64 4.19 3.7.59.25 1.04.41 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
-      WhatsApp Order
+      Order Karein
     </button>
   </div>
 </header>
@@ -543,7 +622,7 @@
       <div class="hero-ctas">
         <button class="btn btn-wa" data-wa type="button">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.7-.81-.22-.08-.38-.12-.55.13-.16.24-.63.8-.77.96-.14.17-.29.19-.54.06-.25-.12-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.37 1 2.53.13.17 1.73 2.64 4.19 3.7.59.25 1.04.41 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
-          WhatsApp par Order Karein
+          Order Place Karein
         </button>
         <a class="btn btn-ghost" href="#menu">Menu Dekhein</a>
       </div>
@@ -574,7 +653,7 @@
       <div class="sec-head">
         <p class="kicker">Menu</p>
         <h2>Kya khayenge, kya piyenge?</h2>
-        <p class="lead">Jo khana hai, us par Add dabaiye. Order WhatsApp message ban jayega. Menu mein <b><span data-roll="16">16</span> cheezein</b> hain.</p>
+        <p class="lead">Jo khana hai, us par Add dabaiye, phir neeche wali tray se cafe mein baith kar (dine-in) ya cafe se le jaane (pickup) ka order place karein — bill/receipt banegi, counter par dikha kar order le lein. Menu mein <b><span data-roll="16">16</span> cheezein</b> hain.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Menu categories">
         <button class="tab" role="tab" aria-selected="true" data-cat="all" type="button">Sab Kuch</button>
@@ -664,7 +743,8 @@
           <button class="add-btn" type="button" data-name="Choco Chip Muffin" data-price="99">+ Add</button></div>
           <div class="price">₹99</div></article>
       </div>
-      <p class="menu-note">Sab cheezein shakahari hain. Jain ya bina pyaaz-lehsun chahiye toh order karte waqt bata dein, ban jayega.</p>
+      <p class="menu-note">Sab cheezein shakahari hain. Jain ya bina pyaaz-lehsun chahiye toh order karte waqt note mein likh dein, ban jayega. Delivery yahan nahi hai — woh cafe se poochh kar tay hoga.</p>
+      <button class="btn btn-line last-order-btn" id="lastOrderBtn" type="button" hidden>Mera pichhla order / receipt dekhein</button>
     </div>
   </section>
 
@@ -772,6 +852,7 @@
           <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Phone par saaf dikhegi</li>
           <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Google Maps ka link hoga</li>
           <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Halka premium effect hoga — sheeshe jaisa menu, scroll par badalta rang. Phone slow nahi hoga</li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Website se seedha dine-in / pickup order — order aapke cafe panel par live dikhe, customer ko bill/receipt mile counter par dikhane ko, delivery aapke hisaab se poochh kar</li>
           <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Dark aur light mode dono — visitor apni pasand chune</li>
           <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Privacy Policy, Terms aur Licence pages bhi shamil</li>
         </ul>
@@ -781,7 +862,7 @@
         <h3>Kaam dekh kar, baat karke tay hoga</h3>
         <p>Har business ki zaroorat alag hoti hai, isliye daam yahan likha nahi hai. Interested hain toh WhatsApp par poochhein — apna budget bhi bata sakte hain, usi hisaab se baat karenge.</p>
         <p>Pehle demo dekhein, pasand aaye tabhi aage badhein.</p>
-        <button class="btn" data-wa type="button">Kartik se Baat Karein</button>
+        <button class="btn" data-wa data-talk type="button">Kartik se Baat Karein</button>
       </div>
     </div>
   </section>
@@ -800,12 +881,12 @@
 </footer>
 
 <button class="tray" id="tray" type="button" aria-live="polite">
-  <span id="trayCount">0 item</span><span class="total" id="trayTotal">₹0</span><span>Order bhejein →</span>
+  <span id="trayCount">0 item</span><span class="total" id="trayTotal">₹0</span><span>Order dekhein →</span>
 </button>
 
 <button class="float-wa" data-wa type="button" aria-label="WhatsApp par order karein">
   <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.7-.81-.22-.08-.38-.12-.55.13-.16.24-.63.8-.77.96-.14.17-.29.19-.54.06-.25-.12-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.35-.76-1.84-.2-.48-.4-.42-.55-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.37 1 2.53.13.17 1.73 2.64 4.19 3.7.59.25 1.04.41 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
-  WhatsApp Order
+  Order Karein
 </button>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -816,6 +897,88 @@
     <div class="row">
       <button class="btn btn-wa" id="copyBtn" type="button">Message Copy Karein</button>
       <button class="btn btn-line" id="closeBtn" type="button">Band Karein</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+  <div class="sheet order-sheet">
+    <div class="sheet-head">
+      <h3 id="orderTitle">Aapka order</h3>
+      <button class="sheet-close" id="orderClose" type="button" aria-label="Band karein">&times;</button>
+    </div>
+    <div class="order-steps" aria-hidden="true">
+      <span data-step="cart" class="on">1 · Order</span><span data-step="form">2 · Jaankari</span><span data-step="receipt">3 · Receipt</span>
+    </div>
+
+    <div id="orderCartView">
+      <div class="cart-list" id="cartList"></div>
+      <div class="order-total" id="cartTotalRow"><span>Kul yog</span><b id="cartTotal">₹0</b></div>
+      <p class="delivery-note">Delivery yahan nahi hai — delivery chahiye toh cafe se poochh kar tay hoga. Yahan sirf dine-in (cafe mein baith kar) aur pickup (cafe se le jaana) order hai.</p>
+      <div class="order-actions">
+        <button class="btn btn-line" id="cartMoreBtn" type="button">Aur jodein</button>
+        <button class="btn btn-wa" id="cartNextBtn" type="button">Order aage badhayein</button>
+      </div>
+    </div>
+
+    <form id="orderFormView" class="order-form" novalidate hidden>
+      <label>Aapka naam
+        <input id="ordName" type="text" placeholder="Jaise: Rahul Sharma" autocomplete="name" aria-describedby="errOrdName" />
+        <span class="field-error" id="errOrdName" role="alert"></span>
+      </label>
+      <label>Mobile number <span class="opt">(chaaho toh — receipt par rahega)</span>
+        <input id="ordPhone" type="tel" inputmode="tel" placeholder="10 ank ka number" autocomplete="tel" aria-describedby="errOrdPhone" />
+        <span class="field-error" id="errOrdPhone" role="alert"></span>
+      </label>
+      <div>
+        <p style="font-weight:700;margin:0 0 8px">Order kaisa hoga?</p>
+        <div class="type-grid" role="radiogroup" aria-label="Order type">
+          <label class="type-card sel"><input type="radio" name="ordType" value="dinein" checked />
+            <span>Cafe mein baith kar<small>Dine-in — table par khayenge</small></span></label>
+          <label class="type-card"><input type="radio" name="ordType" value="pickup" />
+            <span>Cafe se le jayenge<small>Pickup — counter se le kar jayenge</small></span></label>
+        </div>
+      </div>
+      <div class="two-col" id="dineFields">
+        <label>Table number <span class="opt">(optional)</span>
+          <input id="ordTable" type="text" inputmode="numeric" placeholder="Jaise: 4" /></label>
+        <label>Kitne log <span class="opt">(optional)</span>
+          <input id="ordPeople" type="number" min="1" max="30" inputmode="numeric" placeholder="Jaise: 2" /></label>
+      </div>
+      <div id="pickupFields" hidden>
+        <label>Cafe aane ka samay <span class="opt">(optional)</span>
+          <input id="ordTime" type="time" /></label>
+      </div>
+      <label>Khaas baat <span class="opt">(optional — kam meetha, bina pyaaz aadi)</span>
+        <textarea id="ordNote" placeholder="Jaise: coffee kam meethi, sandwich bina pyaaz"></textarea>
+      </label>
+      <div class="order-total"><span>Kul yog</span><b id="formTotal">₹0</b></div>
+      <p class="delivery-note">Payment counter par hoga. Order place karte hi bill/receipt banegi — counter par woh dikha kar apna order le lein.</p>
+      <div class="order-actions">
+        <button class="btn btn-line" id="formBackBtn" type="button">Peeche</button>
+        <button class="btn btn-wa" id="placeOrderBtn" type="submit"><span class="btn-label">Order Place Karein</span></button>
+      </div>
+    </form>
+
+    <div id="orderReceiptView" hidden>
+      <div class="receipt" id="receiptBox"></div>
+      <div class="wa-msg-wrap" id="waMsgWrap" hidden>
+        <p style="color:var(--muted);margin:16px 0 10px">Demo mein koi asal WhatsApp number nahi juda hai, isliye message yahin taiyaar karke dikha rahe hain. Asal client ki site par yahi order ek tap mein cafe ke WhatsApp par jayega:</p>
+        <div class="msg-box" id="waMsgBox"></div>
+      </div>
+      <div class="order-actions">
+        <button class="btn btn-dark" id="printReceiptBtn" type="button">Print / Save Karein</button>
+        <button class="btn btn-line" id="copyReceiptBtn" type="button">Order Copy Karein</button>
+      </div>
+      <div class="order-actions">
+        <a class="btn btn-wa" id="waShareBtn" href="https://wa.me/?text=" target="_blank" rel="noopener">Cafe ko bhejo (WhatsApp)</a>
+        <button class="btn btn-line" id="newOrderBtn" type="button">Naya Order</button>
+      </div>
+      <p class="delivery-note" style="text-align:center">Demo mein cafe ka koi fixed number nahi hai — WhatsApp khulne par cafe ka number khud chunein. Asal client ki site par yahi button seedha cafe ke number par jayega.</p>
+      <div class="order-actions">
+        <button class="btn btn-line" id="waReceiptBtn" type="button">WhatsApp Message Dekhein</button>
+      </div>
     </div>
   </div>
 </div>
@@ -936,14 +1099,313 @@
   }
   document.querySelectorAll('[data-wa]').forEach(function(btn){
     btn.addEventListener('click',function(){
-      openModal('WhatsApp par order',DEMO_NOTE,orderMessage());
+      if(btn.hasAttribute('data-talk')){
+        openModal('Kartik se baat karein',DEMO_NOTE,'Namaste Kartik! Maine aapki demo website dekhi. Mujhe apne business ke liye aisi hi website banwani hai. Kripya baat karein.');
+        return;
+      }
+      if(orderTotals().count===0){
+        document.getElementById('menu').scrollIntoView({behavior:'smooth'});
+        showToast('Menu se Add dabaiye, phir order place karein');
+        return;
+      }
+      openOrder('cart');
     });
   });
-  tray.addEventListener('click',function(){
-    openModal('Aapka order',DEMO_NOTE,orderMessage());
-  });
+  tray.addEventListener('click',function(){openOrder('cart');});
 
   
+
+  /* dine-in / pickup order + receipt */
+  var orderModal=document.getElementById('orderModal');
+  var currentReceipt=null;
+  /* Backend deploy hone par yahan uska URL bhar dein, jaise 'https://...onrender.com'.
+     Khaali hai toh demo mode: order isi device par save hota hai aur isi device
+     par cafe.html kholne se cafe panel mein dikhta hai. */
+  var ORDER_API_URL='';
+  var orderChannel=null;
+  try{orderChannel=new BroadcastChannel('pahadi-orders');}catch(e){}
+  function saveOrderLocal(receipt){
+    try{
+      localStorage.setItem('pahadi-last-order',JSON.stringify(receipt));
+      var all=[];
+      try{all=JSON.parse(localStorage.getItem('pahadi-orders')||'[]');}catch(e){all=[];}
+      all=all.filter(function(o){return o.number!==receipt.number;});
+      all.unshift(receipt);
+      localStorage.setItem('pahadi-orders',JSON.stringify(all.slice(0,100)));
+    }catch(e){}
+    if(orderChannel)orderChannel.postMessage({type:'order',number:receipt.number});
+  }
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function cartItems(){
+    return Object.keys(order).filter(function(k){return order[k].qty>0;})
+      .map(function(k){return {name:k,price:order[k].price,qty:order[k].qty};});
+  }
+  function showOrderStep(step){
+    document.getElementById('orderCartView').hidden=step!=='cart';
+    document.getElementById('orderFormView').hidden=step!=='form';
+    document.getElementById('orderReceiptView').hidden=step!=='receipt';
+    orderModal.querySelectorAll('.order-steps span').forEach(function(s){
+      s.classList.toggle('on',s.getAttribute('data-step')===step);
+    });
+    document.getElementById('orderTitle').textContent=
+      step==='cart'?'Aapka order':step==='form'?'Order ki jaankari':'Bill / Receipt';
+    var sheet=orderModal.querySelector('.sheet'); if(sheet)sheet.scrollTop=0;
+  }
+  function renderCart(){
+    var list=document.getElementById('cartList'), items=cartItems(), t=orderTotals();
+    if(items.length===0){
+      list.innerHTML='<div class="cart-empty">Order khaali hai.<br>Menu se Add dabakar cheezein jodein.</div>';
+    }else{
+      list.innerHTML=items.map(function(it){
+        return '<div class="cart-row"><div class="ci"><b>'+esc(it.name)+'</b><span>₹'+it.price+' prati</span></div>'+
+          '<div class="qty"><button type="button" data-dec="'+esc(it.name)+'" aria-label="'+esc(it.name)+' kam karein">−</button>'+
+          '<b>'+it.qty+'</b>'+
+          '<button type="button" data-inc="'+esc(it.name)+'" aria-label="'+esc(it.name)+' badhayein">+</button></div>'+
+          '<span class="amt">₹'+(it.price*it.qty)+'</span></div>';
+      }).join('');
+    }
+    document.getElementById('cartTotal').textContent='₹'+t.total;
+    document.getElementById('formTotal').textContent='₹'+t.total;
+    document.getElementById('cartNextBtn').disabled=items.length===0;
+    list.querySelectorAll('[data-inc]').forEach(function(b){b.addEventListener('click',function(){
+      order[b.getAttribute('data-inc')].qty++; refreshTray(); renderCart();
+    });});
+    list.querySelectorAll('[data-dec]').forEach(function(b){b.addEventListener('click',function(){
+      var n=b.getAttribute('data-dec'); order[n].qty--;
+      if(order[n].qty<=0)delete order[n];
+      refreshTray(); renderCart();
+    });});
+  }
+  function openOrder(step){
+    renderCart(); showOrderStep(step||'cart');
+    orderModal.classList.add('open');
+  }
+  function closeOrder(){
+    if(!orderModal.classList.contains('open'))return;
+    orderModal.classList.add('closing');
+    setTimeout(function(){orderModal.classList.remove('open');orderModal.classList.remove('closing');},175);
+  }
+  document.getElementById('orderClose').addEventListener('click',closeOrder);
+  orderModal.addEventListener('click',function(e){if(e.target===orderModal)closeOrder();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeOrder();});
+  document.getElementById('cartMoreBtn').addEventListener('click',function(){
+    closeOrder(); document.getElementById('menu').scrollIntoView({behavior:'smooth'});
+  });
+  document.getElementById('cartNextBtn').addEventListener('click',function(){
+    if(cartItems().length===0){showToast('Pehle menu se kuch jodein');return;}
+    renderCart(); showOrderStep('form');
+    setTimeout(function(){document.getElementById('ordName').focus();},60);
+  });
+  document.getElementById('formBackBtn').addEventListener('click',function(){renderCart();showOrderStep('cart');});
+  orderModal.querySelectorAll('input[name="ordType"]').forEach(function(r){
+    r.addEventListener('change',function(){
+      var dine=document.querySelector('input[name="ordType"]:checked').value==='dinein';
+      document.getElementById('dineFields').hidden=!dine;
+      document.getElementById('pickupFields').hidden=dine;
+      orderModal.querySelectorAll('.type-card').forEach(function(c){
+        c.classList.toggle('sel',c.querySelector('input').checked);
+      });
+    });
+  });
+  function ordFieldError(input,errId,text){
+    var err=document.getElementById(errId);
+    if(err){err.textContent=text;err.classList.add('show');}
+    input.setAttribute('aria-invalid','true');
+    input.classList.remove('shake');void input.offsetWidth;input.classList.add('shake');
+    showToast(text);input.focus();
+  }
+  function ordClearError(input,errId){
+    var err=document.getElementById(errId);
+    if(err){err.textContent='';err.classList.remove('show');}
+    input.removeAttribute('aria-invalid');
+  }
+  function makeOrderNumber(){
+    var d=new Date();
+    var stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+    var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', suffix='', last=null;
+    try{last=JSON.parse(localStorage.getItem('pahadi-last-order')||'null');}catch(e){}
+    do{
+      suffix='';
+      for(var i=0;i<4;i++)suffix+=chars[Math.floor(Math.random()*chars.length)];
+    }while(last&&last.number==='PC-'+stamp+'-'+suffix);
+    return 'PC-'+stamp+'-'+suffix;
+  }
+  function receiptText(r){
+    var lines=['Pahadi Cup Café, Dehradun (DEMO)','Bill / Receipt — Order '+r.number,
+      'Samay: '+r.when,'Naam: '+r.name];
+    if(r.phone)lines.push('Mobile: '+r.phone);
+    lines.push(r.type==='dinein'
+      ? 'Dine-in (cafe mein baith kar)'+(r.table?' · Table '+r.table:'')+(r.people?' · '+r.people+' log':'')
+      : 'Pickup (cafe se le jayenge)'+(r.time?' · Aane ka samay '+r.time:''));
+    lines.push('');
+    r.items.forEach(function(it){lines.push(it.name+' × '+it.qty+' — ₹'+(it.price*it.qty));});
+    lines.push('Kul yog: ₹'+r.total);
+    if(r.note)lines.push('Khaas baat: '+r.note);
+    lines.push('','Counter par ye receipt dikhayein. Payment counter par hoga.');
+    if(r.deliveryState==='sent')lines.push('Order cafe ko bhej diya gaya hai.');
+    else if(r.deliveryState==='failed')lines.push('Order cafe tak nahi pahuncha — WhatsApp par bhejein ya counter par receipt dikhayein.');
+    else lines.push('Demo mode — order isi device par save hua hai.');
+    return lines.join('\n');
+  }
+  function renderReceipt(r){
+    currentReceipt=r;
+    var rows=r.items.map(function(it){
+      return '<tr><td>'+esc(it.name)+'<br><span style="color:var(--muted);font-size:13px">₹'+it.price+' × '+it.qty+'</span></td>'+
+        '<td>'+it.qty+'</td><td>₹'+(it.price*it.qty)+'</td></tr>';
+    }).join('');
+    var typeLine=r.type==='dinein'
+      ? 'Dine-in — cafe mein baith kar'+(r.table?' · Table '+esc(r.table):'')+(r.people?' · '+esc(r.people)+' log':'')
+      : 'Pickup — cafe se le jayenge'+(r.time?' · Aane ka samay '+esc(r.time):'');
+    document.getElementById('receiptBox').innerHTML=
+      '<div class="r-head"><div class="r-cafe">Pahadi Cup Café</div>'+
+      '<span class="r-demo">DEMO RECEIPT</span>'+
+      '<div class="r-sub">12, Rajpur Road ke paas, Dehradun · Subah 9 – Raat 10</div></div>'+
+      '<div class="r-meta">'+
+      '<div><span>Order number</span><b>'+esc(r.number)+'</b></div>'+
+      '<div><span>Date-time</span><b>'+esc(r.when)+'</b></div>'+
+      '<div><span>Naam</span><b>'+esc(r.name)+'</b></div>'+
+      (r.phone?'<div><span>Mobile</span><b>'+esc(r.phone)+'</b></div>':'')+
+      '<div><span>Order type</span><b>'+typeLine+'</b></div>'+
+      (r.note?'<div><span>Khaas baat</span><b>'+esc(r.note)+'</b></div>':'')+
+      '</div>'+
+      '<table><thead><tr><th>Cheez</th><th>Qty</th><th>Rakam</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+      '<div class="r-total"><span>Kul yog</span><span>₹'+r.total+'</span></div>'+
+      '<p class="r-note">Daam demo menu ke hisaab se hain. Payment counter par hoga — online payment yahan nahi hai.</p>'+
+      '<div class="r-counter">Counter par ye receipt dikhayein, apna order le lein.</div>'+
+      '<p class="r-note">'+(r.deliveryState==='sent'
+        ? 'Order cafe ko bhej diya gaya hai — cafe panel par live dikh raha hoga.'
+        : r.deliveryState==='failed'
+        ? 'Order cafe tak nahi pahuncha (backend band ya slow hai). Order isi device par save hai — neeche wale WhatsApp button se cafe ko bhejein, ya counter par ye receipt dikhayein.'
+        : 'Demo mode — order isi device par save hua hai, cafe panel (cafe.html) isi device par kholne se dikhega. Asal cafe ki site par order seedha cafe ke panel par jayega.')+'</p>';
+    document.getElementById('waMsgWrap').hidden=true;
+    var share=document.getElementById('waShareBtn');
+    if(share)share.href='https://wa.me/?text='+encodeURIComponent(receiptText(r));
+  }
+  function refreshLastOrderBtn(){
+    var btn=document.getElementById('lastOrderBtn'), saved=null;
+    try{saved=JSON.parse(localStorage.getItem('pahadi-last-order')||'null');}catch(e){}
+    if(btn)btn.hidden=!saved;
+    return saved;
+  }
+  document.getElementById('lastOrderBtn').addEventListener('click',function(){
+    var saved=refreshLastOrderBtn();
+    if(!saved){showToast('Abhi koi pichhla order nahi hai');return;}
+    renderReceipt(saved); showOrderStep('receipt'); orderModal.classList.add('open');
+  });
+  refreshLastOrderBtn();
+  document.getElementById('ordName').addEventListener('input',function(){ordClearError(this,'errOrdName');});
+  document.getElementById('ordPhone').addEventListener('input',function(){ordClearError(this,'errOrdPhone');});
+  document.getElementById('orderFormView').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nameEl=document.getElementById('ordName'), phoneEl=document.getElementById('ordPhone');
+    var name=nameEl.value.trim(), phoneRaw=phoneEl.value.trim();
+    if(cartItems().length===0){showToast('Order khaali hai — pehle menu se jodein');showOrderStep('cart');return;}
+    if(!name){ordFieldError(nameEl,'errOrdName','Apna naam likh dein — receipt par wahi aayega');return;}
+    ordClearError(nameEl,'errOrdName');
+    var phone='';
+    if(phoneRaw){
+      var digits=phoneRaw.replace(/\D/g,'');
+      if(digits.length===12&&digits.indexOf('91')===0)digits=digits.slice(2);
+      if(digits.length!==10||'6789'.indexOf(digits[0])<0){
+        ordFieldError(phoneEl,'errOrdPhone','Sahi 10 ank ka mobile number likhein, ya khaali chhod dein');return;
+      }
+      phone=digits;
+    }
+    ordClearError(phoneEl,'errOrdPhone');
+    var type=document.querySelector('input[name="ordType"]:checked').value;
+    var now=new Date();
+    var receipt={
+      number:makeOrderNumber(),
+      when:now.toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}),
+      name:name, phone:phone, type:type,
+      table:type==='dinein'?document.getElementById('ordTable').value.trim():'',
+      people:type==='dinein'?document.getElementById('ordPeople').value.trim():'',
+      time:type==='pickup'?document.getElementById('ordTime').value:'',
+      note:document.getElementById('ordNote').value.trim(),
+      items:cartItems(), total:orderTotals().total
+    };
+    var btn=document.getElementById('placeOrderBtn'), label=btn.querySelector('.btn-label');
+    var original=label.textContent;
+    function finish(){
+      saveOrderLocal(receipt);
+      order={}; refreshTray(); refreshLastOrderBtn();
+      renderReceipt(receipt); showOrderStep('receipt');
+      btn.disabled=false; var sp=btn.querySelector('.spinner'); if(sp)sp.remove();
+      label.textContent=original;
+      showToast(receipt.deliveryState==='sent'?'Order cafe ko bhej diya gaya'
+        :receipt.deliveryState==='failed'?'Order cafe tak nahi pahuncha — receipt save hai'
+        :'Order place ho gaya — receipt taiyaar hai');
+    }
+    function sendToBackend(){
+      if(!ORDER_API_URL){receipt.deliveryState='demo';receipt.status='naya';finish();return;}
+      var ctrl=('AbortController' in window)?new AbortController():null;
+      var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+      fetch(ORDER_API_URL.replace(/\/$/,'')+'/api/orders',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name:receipt.name,phone:receipt.phone,type:receipt.type,
+          table:receipt.table,people:receipt.people,time:receipt.time,note:receipt.note,
+          items:receipt.items.map(function(it){return {name:it.name,qty:it.qty};}),
+          total:receipt.total}),
+        signal:ctrl?ctrl.signal:undefined
+      }).then(function(res){
+        if(timer)clearTimeout(timer);
+        return res.json().then(function(data){return {ok:res.ok,data:data};});
+      }).then(function(r){
+        if(r.ok&&r.data&&r.data.order){
+          receipt.number=r.data.order.number;
+          receipt.total=r.data.order.total;
+          receipt.status=r.data.order.status;
+          receipt.deliveryState='sent';
+        }else{
+          receipt.deliveryState='failed';
+        }
+        finish();
+      }).catch(function(){
+        if(timer)clearTimeout(timer);
+        receipt.deliveryState='failed';
+        finish();
+      });
+    }
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      btn.disabled=true; label.textContent='Order place ho raha hai…';
+      var sp=document.createElement('span');sp.className='spinner';sp.setAttribute('aria-hidden','true');btn.prepend(sp);
+      setTimeout(function(){label.textContent='✓ Order place ho gaya';setTimeout(sendToBackend,450);},700);
+    }else sendToBackend();
+  });
+  document.getElementById('printReceiptBtn').addEventListener('click',function(){window.print();});
+  document.getElementById('copyReceiptBtn').addEventListener('click',function(){
+    if(!currentReceipt)return;
+    var text=receiptText(currentReceipt), b=this, o=b.textContent;
+    function done(){showToast('Order copy ho gaya');b.textContent='✓ Copy ho gaya';setTimeout(function(){b.textContent=o;},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+      ta.select();try{document.execCommand('copy');done();}catch(e){showToast('Copy nahi hua — receipt upar se chun kar copy karein');}
+      document.body.removeChild(ta);
+    }
+  });
+  document.getElementById('waReceiptBtn').addEventListener('click',function(){
+    if(!currentReceipt)return;
+    var r=currentReceipt;
+    var lines=['Namaste! Mera order place ho gaya hai.','Order number: '+r.number,'Naam: '+r.name,
+      r.type==='dinein'?'Dine-in (cafe mein baith kar)'+(r.table?', Table '+r.table:'')+(r.people?', '+r.people+' log':'')
+                      :'Pickup (cafe se le jayenge)'+(r.time?', aane ka samay '+r.time:'')];
+    r.items.forEach(function(it){lines.push('• '+it.name+' × '+it.qty+' — ₹'+(it.price*it.qty));});
+    lines.push('Kul yog: ₹'+r.total);
+    if(r.note)lines.push('Khaas baat: '+r.note);
+    lines.push('Counter par receipt dikha dunga/dungi. Dhanyavaad!');
+    document.getElementById('waMsgBox').textContent=lines.join('\n');
+    document.getElementById('waMsgWrap').hidden=false;
+    document.getElementById('waMsgWrap').scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  document.getElementById('newOrderBtn').addEventListener('click',function(){
+    closeOrder();
+    document.getElementById('menu').scrollIntoView({behavior:'smooth'});
+    showToast('Menu se Add dabakar naya order banayein');
+  });
+
   document.getElementById('contactForm').addEventListener('submit',function(e){
     e.preventDefault();
     var f=e.target, el=f.elements;
@@ -1088,7 +1550,7 @@
   
   var lastTap=null;
   document.addEventListener('pointerdown',function(e){var t=e.target.closest('button,a,figure,[role="button"]');if(t){var r=t.getBoundingClientRect();lastTap={x:r.left+r.width/2,y:r.top+r.height/2};}},{passive:true,capture:true});
-  ['modal','lightbox'].forEach(function(id){
+  ['modal','lightbox','orderModal'].forEach(function(id){
     var ov=document.getElementById(id);if(!ov)return;
     new MutationObserver(function(){
       if(ov.classList.contains('open')&&lastTap){
