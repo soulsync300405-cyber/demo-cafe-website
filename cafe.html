@@ -106,6 +106,37 @@
   .toast.show{transform:translate(-50%,0)}
   footer{color:var(--muted);font-size:14.5px;padding:26px 0 10px}
   footer a{color:inherit}
+
+  .oc-pin{display:inline-flex;align-items:center;gap:8px;background:var(--paper-2);border:1.5px dashed var(--amber);
+    border-radius:999px;padding:6px 14px;font-weight:900;font-size:16px;letter-spacing:.14em}
+  .oc-pin span{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .oc-wanted{font-weight:900;font-size:16px;margin:8px 0 0}
+  .oc-wanted .due{color:var(--amber-2)}
+  html[data-theme="dark"] .oc-wanted .due{color:var(--amber)}
+  .order-card.late{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.25)}
+  .order-card.late .oc-wanted .due{color:#b3261e}
+  html[data-theme="dark"] .order-card.late .oc-wanted .due{color:#f2b8b5}
+  .pin-verify{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:flex-start}
+  .pin-verify input{flex:1;min-width:140px;font-size:18px;letter-spacing:.2em;text-align:center}
+  .pin-verify .btn{min-height:52px}
+  .pin-verify .field-error{flex-basis:100%}
+  @media(max-width:560px){
+    .wrap{padding:0 14px 48px}
+    .nav-in{gap:8px}
+    .brand b{font-size:16.5px}
+    .brand small{font-size:10px}
+    .back{padding:9px 12px;font-size:13.5px}
+    .head{padding:24px 0 4px}
+    .summary{grid-template-columns:1fr 1fr}
+    .summary .sum-card:last-child{grid-column:span 2}
+    .toolbar .btn{flex:1;min-height:48px}
+    .live-dot{flex-basis:100%}
+    .order-card{padding:16px 14px}
+    .oc-actions{display:grid;grid-template-columns:1fr 1fr}
+    .oc-actions .btn{min-height:50px}
+    .pin-card{padding:20px 16px}
+    footer a{min-height:44px;display:inline-flex;align-items:center}
+  }
   @media(prefers-reduced-motion:reduce){.live-dot i,.shake{animation:none!important}*{transition:none!important}}
 </style>
 </head>
@@ -134,7 +165,7 @@
     <div class="head">
       <p class="kicker">Cafe Panel</p>
       <h1>Live order yahan dikhenge</h1>
-      <p class="lead">Customer website se order place karega, woh seedha is panel par aayega. Status badalte jaiye — ban raha hai, taiyaar, de diya.</p>
+      <p class="lead">Customer website se order place karega, woh seedha is panel par aayega — chahiye-wale samay ki kataar mein, jo pehle chahiye woh upar. Status badalte jaiye — ban raha hai, taiyaar, aur customer ka PIN mila kar de diya.</p>
     </div>
 
     <div class="mode-note" id="modeNote"></div>
@@ -177,7 +208,7 @@
   "use strict";
   /* Backend deploy hone par yahan uska URL bhar dein (index.html mein bhi wahi).
      Khaali hai toh demo mode: isi device par website se kiye gaye order dikhte hain. */
-  var ORDER_API_URL='';
+  var ORDER_API_URL='https://pahadi-cup-orders.onrender.com';
   var STATUS_LABEL={'naya':'Naya','ban-raha-hai':'Ban raha hai','taiyaar':'Taiyaar','de-diya':'De diya','radd':'Radd'};
   var toast=document.getElementById('toast'),toastTimer=null;
   function showToast(text){toast.textContent=text;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');},2800);}
@@ -242,11 +273,28 @@
       list.innerHTML='<div class="empty">Abhi koi order nahi aaya hai.<br>Website se order place hote hi woh yahan dikhega.</div>';
       return;
     }
-    list.innerHTML=orders.map(function(o){
+    var activeRank=function(o){return (o.status==='de-diya'||o.status==='radd')?1:0;};
+    var sorted=orders.slice().sort(function(a,b){
+      if(activeRank(a)!==activeRank(b))return activeRank(a)-activeRank(b);
+      var ta=a.wantedAt?new Date(a.wantedAt).getTime():0, tb=b.wantedAt?new Date(b.wantedAt).getTime():0;
+      return activeRank(a)?tb-ta:ta-tb;
+    });
+    list.innerHTML=sorted.map(function(o){
       var fresh=!firstLoad&&!seen[o.number];
       var typeLine=o.type==='dinein'
         ? 'Dine-in — cafe mein baith kar'+(o.table?' · Table '+esc(o.table):'')+(o.people?' · '+esc(o.people)+' log':'')
-        : 'Pickup — cafe se le jayenge'+(o.time?' · Aane ka samay '+esc(o.time):'');
+        : 'Pickup — cafe se le jayenge';
+      var wantedHtml='', late=false;
+      if(o.wantedAt){
+        var wd=new Date(o.wantedAt), diffMin=Math.round((wd.getTime()-Date.now())/60000);
+        var wLabel=wd.toLocaleString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true});
+        var dueText;
+        if(o.status==='de-diya'||o.status==='radd')dueText='';
+        else if(diffMin>1)dueText=' · '+diffMin+' minute mein chahiye';
+        else if(diffMin>=-1)dueText=' · abhi chahiye';
+        else{dueText=' · '+Math.abs(diffMin)+' minute der ho gayi';late=true;}
+        wantedHtml='<p class="oc-wanted">Order chahiye: '+esc(wLabel)+' baje<span class="due">'+esc(dueText)+'</span></p>';
+      }
       var items=(o.items||[]).map(function(it){
         return '<div><span>'+esc(it.name)+' × '+it.qty+'</span><span>₹'+(it.price*it.qty)+'</span></div>';
       }).join('');
@@ -255,22 +303,53 @@
         if(o.status===status)return '';
         return '<button class="btn '+cls+'" type="button" data-status="'+status+'" data-num="'+esc(o.number)+'">'+label+'</button>';
       }
-      return '<article class="order-card'+(fresh?' fresh':'')+(done?' done':'')+'">'+
+      return '<article class="order-card'+(fresh?' fresh':'')+(done?' done':'')+(late?' late':'')+'">'+
         '<div class="oc-head"><span class="oc-num">'+esc(o.number)+'</span>'+
         '<span class="status-tag '+esc(o.status||'naya')+'">'+esc(STATUS_LABEL[o.status]||o.status||'Naya')+'</span></div>'+
         '<div class="oc-when">'+esc(orderWhen(o))+'</div>'+
         '<p class="oc-meta"><b>'+esc(o.name)+'</b>'+(o.phone?' · '+esc(o.phone):'')+'<br>'+typeLine+'</p>'+
+        wantedHtml+
+        (o.pin?'<p style="margin:10px 0 0"><span class="oc-pin"><span>Order PIN</span>'+esc(o.pin)+'</span></p>':'')+
         '<div class="oc-items">'+items+'<div class="oc-total"><span>Kul yog</span><span>₹'+o.total+'</span></div></div>'+
         (o.note?'<p class="oc-note"><b>Khaas baat:</b> '+esc(o.note)+'</p>':'')+
         '<div class="oc-actions">'+
           act('ban-raha-hai','Ban raha hai','btn-amber')+
           act('taiyaar','Taiyaar','btn-dark')+
-          act('de-diya','De diya','btn-line')+
+          (done?'':'<button class="btn btn-line" type="button" data-give="'+esc(o.number)+'">De diya (PIN milayein)</button>')+
           act('radd','Radd','btn-line')+
+        '</div>'+
+        '<div class="pin-verify" id="verify-'+esc(o.number)+'" hidden>'+
+          '<input type="text" inputmode="numeric" maxlength="4" placeholder="Customer ka PIN" aria-label="Customer ka order PIN" />'+
+          '<button class="btn btn-amber" type="button" data-verify="'+esc(o.number)+'">PIN mila kar de dein</button>'+
+          '<span class="field-error" role="alert"></span>'+
         '</div></article>';
     }).join('');
     list.querySelectorAll('[data-status]').forEach(function(b){
       b.addEventListener('click',function(){setStatus(b.getAttribute('data-num'),b.getAttribute('data-status'));});
+    });
+    list.querySelectorAll('[data-give]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var box=document.getElementById('verify-'+b.getAttribute('data-give'));
+        if(box){box.hidden=!box.hidden;if(!box.hidden)box.querySelector('input').focus();}
+      });
+    });
+    list.querySelectorAll('[data-verify]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var num=b.getAttribute('data-verify');
+        var box=document.getElementById('verify-'+num);
+        var input=box.querySelector('input'), err=box.querySelector('.field-error');
+        var entered=input.value.trim();
+        var ord=orders.filter(function(o){return o.number===num;})[0];
+        if(!entered||(ord&&ord.pin&&entered!==String(ord.pin))){
+          err.textContent='PIN sahi nahi hai — customer se receipt wala PIN poochh kar dobara daalein';
+          err.classList.add('show');
+          input.setAttribute('aria-invalid','true');
+          input.classList.remove('shake');void input.offsetWidth;input.classList.add('shake');
+          input.focus();return;
+        }
+        err.textContent='';err.classList.remove('show');input.removeAttribute('aria-invalid');
+        setStatus(num,'de-diya',entered);
+      });
     });
     orders.forEach(function(o){seen[o.number]=1;});
     firstLoad=false;
@@ -305,7 +384,7 @@
       });
   }
   function load(){ if(demoMode)loadDemo(); else loadLive(); }
-  function setStatus(number,status){
+  function setStatus(number,status,orderPin){
     if(demoMode){
       var all=[];
       try{all=JSON.parse(localStorage.getItem('pahadi-orders')||'[]');}catch(e){all=[];}
@@ -322,8 +401,12 @@
     }
     fetch(ORDER_API_URL.replace(/\/$/,'')+'/api/orders/'+encodeURIComponent(number)+'/status',{
       method:'PATCH',headers:{'Content-Type':'application/json','X-Cafe-Pin':pin()},
-      body:JSON.stringify({status:status})
-    }).then(function(r){return r.json();}).then(function(){loadLive();showToast(number+' — '+STATUS_LABEL[status]);})
+      body:JSON.stringify({status:status,orderPin:orderPin||''})
+    }).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
+      .then(function(x){
+        if(x.ok){loadLive();showToast(number+' — '+STATUS_LABEL[status]);}
+        else showToast((x.d&&x.d.error)||'Status nahi badla');
+      })
       .catch(function(){showToast('Status nahi badla — backend se jud nahi pa raha');});
   }
 

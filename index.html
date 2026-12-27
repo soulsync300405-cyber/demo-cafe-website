@@ -571,12 +571,107 @@
   .last-order-btn{margin-top:16px;min-height:48px}
   .menu-sec .last-order-btn{border-color:rgba(245,238,221,.5);color:#f5eedd}
   html[data-theme="light"] .menu-sec .last-order-btn{border-color:#c9b891;color:var(--ink)}
+
+  /* checkout page + mobile pakka */
+  .checkout-sub{color:var(--muted);margin:4px 0 0;font-size:14.5px}
+  .checkout-form{display:grid;gap:14px}
+  .co-sec{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+  .co-sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .co-sec-head h4{margin:0;font-size:17px;font-family:"DM Sans",sans-serif;font-weight:900}
+  .co-sec-head .co-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
+    background:var(--amber);color:#2b1a02;font-size:14px;margin-right:8px;vertical-align:-6px}
+  .co-more{min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--amber-2);
+    background:transparent;color:var(--amber-2);font-weight:800;font-size:14px;flex:none}
+  html[data-theme="dark"] .co-more{border-color:var(--amber);color:var(--amber)}
+  .bill-rows{display:grid;gap:8px;font-size:15.5px}
+  .bill-rows .br{display:flex;justify-content:space-between;gap:16px}
+  .bill-rows .br span{color:var(--muted)}
+  .bill-rows .br.total{border-top:1.5px dashed var(--line);padding-top:12px;margin-top:4px;font-weight:900;font-size:19px}
+  .bill-rows .br.total span{color:var(--ink)}
+  .bill-note{color:var(--muted);font-size:14px;margin:10px 0 0}
+  .pay-line{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+  .pay-line p{margin:0;color:var(--ink)}
+  .pay-line small{display:block;color:var(--muted);margin-top:3px;font-size:14px}
+  .when-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .checkout-bar{position:sticky;bottom:calc(-1 * (26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));
+    margin:2px -24px calc(-26px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    padding:14px 24px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:color-mix(in srgb,var(--paper) 92%,transparent);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);display:flex;align-items:center;gap:16px;z-index:5}
+  .checkout-bar .bar-total span{display:block;color:var(--muted);font-size:13px;font-weight:700}
+  .checkout-bar .bar-total b{font-size:23px;line-height:1.1;white-space:nowrap}
+  .checkout-bar .btn{flex:1;justify-content:center;min-height:56px;font-size:17px}
+  .cart-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+  .cart-row .ci{min-width:0}
+  .cart-row .ci b{overflow-wrap:anywhere}
+  .cart-row .qty{grid-column:1;justify-self:start}
+  .qty b{min-width:36px}
+  .cart-row .amt{grid-column:2;grid-row:1/3;align-self:center;min-width:0;white-space:nowrap}
+  .receipt .r-pin{margin:16px 0 4px;text-align:center;background:var(--paper-2);border:1.5px dashed var(--amber);
+    border-radius:16px;padding:16px 12px}
+  .receipt .r-pin span{display:block;color:var(--muted);font-size:13.5px;font-weight:700}
+  .receipt .r-pin b{display:block;font-size:44px;letter-spacing:.22em;line-height:1.15;margin:2px 0}
+  .receipt .r-when{margin:12px 0 0;text-align:center;font-size:18px;font-weight:900}
+  .receipt .r-when span{display:block;color:var(--muted);font-size:13.5px;font-weight:700}
+  .receipt .r-meta b{min-width:0;overflow-wrap:anywhere}
+  .status-line{text-align:center;font-weight:800;font-size:16px;margin:14px 0 0;min-height:24px}
+  @media(max-width:760px){
+    .wrap{padding-left:16px;padding-right:16px}
+    .demo-banner{font-size:13.5px;padding:9px 12px}
+    .nav-in{gap:4px 10px;padding-top:8px;padding-bottom:8px}
+    .brand{gap:8px;min-width:0}
+    .brand .cup{width:36px;height:36px}
+    .brand b{font-size:18px}
+    .brand small{font-size:10px}
+    nav.links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+    nav.links a{padding:8px 10px;font-size:14.5px;min-height:44px}
+    .hero-in{padding-top:40px}
+    .hero h1{font-size:clamp(38px,11vw,50px)}
+    .hero-ctas{gap:10px}.hero-ctas .btn{flex:1 1 auto;justify-content:center;min-height:52px;padding:12px 14px;font-size:15px;white-space:nowrap}
+    .hero-facts{gap:8px;margin-top:22px}
+    .hero-facts .chip{min-height:38px;font-size:13px;padding:6px 11px}
+    section{padding:44px 0}
+    .tabs{gap:8px}
+    .tab{padding:10px 16px;font-size:14.5px}
+    .item{padding:16px}
+    .sheet{max-height:94dvh;padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .checkout-bar{margin:2px -16px calc(-20px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:12px;
+      bottom:calc(-1 * (20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))))}
+    .co-sec{padding:16px 14px;border-radius:18px}
+    .when-grid{grid-template-columns:1fr}
+    .type-grid{grid-template-columns:1fr}
+    .two-col{grid-template-columns:1fr 1fr}
+    .order-actions .btn{min-height:52px}
+    .receipt{padding:18px 14px}
+    .receipt .r-pin b{font-size:40px}
+    .float-wa{left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .tray{left:12px;right:12px;transform:none;justify-content:space-between;
+      bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:none;padding:14px 18px}
+    .tray.show{transform:none;animation:none}
+    body.has-tray .float-wa{display:none!important}
+    .foot-links a{min-height:44px;display:inline-flex;align-items:center}
+    footer{padding-bottom:calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #sunsetGlow,.hero .grain{display:none}
+    header.nav,.sheet,.tray,.toast,.float-wa,.tabs .tab,.hero-facts .chip,.hero-special{
+      -webkit-backdrop-filter:none;backdrop-filter:none}
+    header.nav{background:var(--green-2)}
+    html[data-theme="light"] header.nav{background:#faf6ee}
+    .sheet{background:var(--paper)}
+    .marquee-track{will-change:auto}
+  }
+  @media(max-width:380px){
+    .brand b{font-size:16.5px}
+    .checkout-bar .bar-total b{font-size:20px}
+    .checkout-bar .btn{font-size:15.5px;padding:12px 10px}
+  }
   @media print{
     body>*{display:none!important}
     #orderModal{display:block!important;position:static;background:#fff;padding:0;opacity:1!important}
     #orderModal .sheet{box-shadow:none;border:none;max-width:100%;max-height:none;overflow:visible;
       background:#fff;color:#111;padding:0;transform:none!important;opacity:1!important}
-    #orderModal .sheet-head,#orderModal .order-steps,#orderModal .order-actions,
+    #orderModal .sheet-head,#orderModal .order-steps,#orderModal .order-actions,#orderModal .checkout-bar,#orderModal .status-line,#orderModal .status-actions,
     #orderModal .wa-msg-wrap{display:none!important}
     #orderModal .receipt{border:1.5px dashed #999;background:#fff;color:#111}
     #orderModal .receipt .r-sub,#orderModal .receipt .r-meta span,
@@ -760,13 +855,13 @@
         <div class="gal-bar"><span class="gal-hint">Side mein ghumayein — photo dabane par badi dikhegi</span>
         <span class="gal-btns"><button type="button" class="gal-btn" id="galPrev" aria-label="Pichhli photos">&#8592;</button><button type="button" class="gal-btn" id="galNext" aria-label="Agli photos">&#8594;</button></span></div>
       <div class="gal" id="gal" tabindex="0" aria-label="Café ki photos, side mein scroll karein">
-        <figure class="wide" data-cap="Humara counter — yahin se har cup banta hai"><img src="assets/barista.jpg" alt="Barista cup mein latte art banate hue doodh daal raha hai" loading="lazy" /><figcaption>Counter par latte art banta hua</figcaption></figure>
-        <figure data-cap="Cappuccino — upar se dil wali jhaag"><img src="assets/latte.jpg" alt="Lakdi ki mez par latte art wala cappuccino ka cup" loading="lazy" /><figcaption>Cappuccino, dil wali jhaag ke saath</figcaption></figure>
-        <figure data-cap="Cold coffee"><img src="assets/iced.jpg" alt="Glass mein barf wali cold coffee" loading="lazy" /><figcaption>Cold coffee</figcaption></figure>
-        <figure data-cap="Grilled sandwich aur fries ki plate"><img src="assets/sandwich.jpg" alt="Grilled sandwich, fries aur cold coffee ki plate" loading="lazy" /><figcaption>Sandwich + fries</figcaption></figure>
-        <figure data-cap="White sauce pasta, chef's special"><img src="assets/pasta.jpg" alt="Safed creamy sauce wala pasta plate mein" loading="lazy" /><figcaption>White sauce pasta</figcaption></figure>
-        <figure data-cap="Subah ka croissant aur coffee"><img src="assets/croissant.jpg" alt="Plate mein croissant aur saath mein coffee ka cup" loading="lazy" /><figcaption>Croissant + coffee</figcaption></figure>
-        <figure data-cap="Khidki ke paas wali baithak"><img src="assets/hero.jpg" alt="Café ke andar lakdi ki mezein aur garam roshni" loading="lazy" /><figcaption>Khidki wali baithak</figcaption></figure>
+        <figure class="wide" data-cap="Humara counter — yahin se har cup banta hai"><img src="assets/barista.jpg" alt="Barista cup mein latte art banate hue doodh daal raha hai" loading="lazy" decoding="async" /><figcaption>Counter par latte art banta hua</figcaption></figure>
+        <figure data-cap="Cappuccino — upar se dil wali jhaag"><img src="assets/latte.jpg" alt="Lakdi ki mez par latte art wala cappuccino ka cup" loading="lazy" decoding="async" /><figcaption>Cappuccino, dil wali jhaag ke saath</figcaption></figure>
+        <figure data-cap="Cold coffee"><img src="assets/iced.jpg" alt="Glass mein barf wali cold coffee" loading="lazy" decoding="async" /><figcaption>Cold coffee</figcaption></figure>
+        <figure data-cap="Grilled sandwich aur fries ki plate"><img src="assets/sandwich.jpg" alt="Grilled sandwich, fries aur cold coffee ki plate" loading="lazy" decoding="async" /><figcaption>Sandwich + fries</figcaption></figure>
+        <figure data-cap="White sauce pasta, chef's special"><img src="assets/pasta.jpg" alt="Safed creamy sauce wala pasta plate mein" loading="lazy" decoding="async" /><figcaption>White sauce pasta</figcaption></figure>
+        <figure data-cap="Subah ka croissant aur coffee"><img src="assets/croissant.jpg" alt="Plate mein croissant aur saath mein coffee ka cup" loading="lazy" decoding="async" /><figcaption>Croissant + coffee</figcaption></figure>
+        <figure data-cap="Khidki ke paas wali baithak"><img src="assets/hero.jpg" alt="Café ke andar lakdi ki mezein aur garam roshni" loading="lazy" decoding="async" /><figcaption>Khidki wali baithak</figcaption></figure>
       </div>
       </div>
     </div>
@@ -775,7 +870,7 @@
   
   <section class="about-sec" id="about">
     <div class="wrap about-grid">
-      <img src="assets/interior.jpg" alt="Café ke andar lakdi ki mez-kursiyaan aur khidkiyon se aati roshni" loading="lazy" />
+      <img src="assets/interior.jpg" alt="Café ke andar lakdi ki mez-kursiyaan aur khidkiyon se aati roshni" loading="lazy" decoding="async" />
       <div>
         <p class="kicker">Humari Kahani</p>
         <h2>Rajpur Road par<br />chhota sa cafe</h2>
@@ -852,7 +947,7 @@
           <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Phone par saaf dikhegi</li>
           <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Google Maps ka link hoga</li>
           <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Halka premium effect hoga — sheeshe jaisa menu, scroll par badalta rang. Phone slow nahi hoga</li>
-          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Website se seedha dine-in / pickup order — order aapke cafe panel par live dikhe, customer ko bill/receipt mile counter par dikhane ko, delivery aapke hisaab se poochh kar</li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Website se seedha dine-in / pickup order — order aapke cafe panel par live dikhe, customer ko PIN wali bill/receipt mile, order chahiye-wale samay ki kataar mein panel par lage taaki cafe time ke hisaab se banaye, delivery aapke hisaab se poochh kar</li>
           <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Dark aur light mode dono — visitor apni pasand chune</li>
           <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2.6" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Privacy Policy, Terms aur Licence pages bhi shamil</li>
         </ul>
@@ -905,79 +1000,111 @@
 <div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
   <div class="sheet order-sheet">
     <div class="sheet-head">
-      <h3 id="orderTitle">Aapka order</h3>
+      <div>
+        <h3 id="orderTitle">Checkout</h3>
+        <p class="checkout-sub" id="orderSub">Pahadi Cup Café, Dehradun · Dine-in / Pickup order</p>
+      </div>
       <button class="sheet-close" id="orderClose" type="button" aria-label="Band karein">&times;</button>
     </div>
     <div class="order-steps" aria-hidden="true">
-      <span data-step="cart" class="on">1 · Order</span><span data-step="form">2 · Jaankari</span><span data-step="receipt">3 · Receipt</span>
+      <span data-step="checkout" class="on">1 · Checkout</span><span data-step="receipt">2 · Receipt</span>
     </div>
 
-    <div id="orderCartView">
-      <div class="cart-list" id="cartList"></div>
-      <div class="order-total" id="cartTotalRow"><span>Kul yog</span><b id="cartTotal">₹0</b></div>
-      <p class="delivery-note">Delivery yahan nahi hai — delivery chahiye toh cafe se poochh kar tay hoga. Yahan sirf dine-in (cafe mein baith kar) aur pickup (cafe se le jaana) order hai.</p>
-      <div class="order-actions">
-        <button class="btn btn-line" id="cartMoreBtn" type="button">Aur jodein</button>
-        <button class="btn btn-wa" id="cartNextBtn" type="button">Order aage badhayein</button>
-      </div>
-    </div>
+    <form id="orderFormView" class="checkout-form" novalidate>
+      <section class="co-sec" aria-label="Aapka order">
+        <div class="co-sec-head"><h4><span class="co-num">1</span>Aapka order</h4>
+          <button class="co-more" id="cartMoreBtn" type="button">Aur jodein</button></div>
+        <div class="cart-list" id="cartList"></div>
+      </section>
 
-    <form id="orderFormView" class="order-form" novalidate hidden>
-      <label>Aapka naam
-        <input id="ordName" type="text" placeholder="Jaise: Rahul Sharma" autocomplete="name" aria-describedby="errOrdName" />
-        <span class="field-error" id="errOrdName" role="alert"></span>
-      </label>
-      <label>Mobile number <span class="opt">(chaaho toh — receipt par rahega)</span>
-        <input id="ordPhone" type="tel" inputmode="tel" placeholder="10 ank ka number" autocomplete="tel" aria-describedby="errOrdPhone" />
-        <span class="field-error" id="errOrdPhone" role="alert"></span>
-      </label>
-      <div>
-        <p style="font-weight:700;margin:0 0 8px">Order kaisa hoga?</p>
-        <div class="type-grid" role="radiogroup" aria-label="Order type">
-          <label class="type-card sel"><input type="radio" name="ordType" value="dinein" checked />
-            <span>Cafe mein baith kar<small>Dine-in — table par khayenge</small></span></label>
-          <label class="type-card"><input type="radio" name="ordType" value="pickup" />
-            <span>Cafe se le jayenge<small>Pickup — counter se le kar jayenge</small></span></label>
+      <section class="co-sec" aria-label="Bill ki jaankari">
+        <div class="co-sec-head"><h4><span class="co-num">2</span>Bill ki jaankari</h4></div>
+        <div class="bill-rows">
+          <div class="br"><span>Item kul</span><b id="billItems">₹0</b></div>
+          <div class="br"><span>Delivery</span><b>Nahi hai</b></div>
+          <div class="br total"><span>Kul yog</span><b id="cartTotal">₹0</b></div>
         </div>
-      </div>
-      <div class="two-col" id="dineFields">
-        <label>Table number <span class="opt">(optional)</span>
-          <input id="ordTable" type="text" inputmode="numeric" placeholder="Jaise: 4" /></label>
-        <label>Kitne log <span class="opt">(optional)</span>
-          <input id="ordPeople" type="number" min="1" max="30" inputmode="numeric" placeholder="Jaise: 2" /></label>
-      </div>
-      <div id="pickupFields" hidden>
-        <label>Cafe aane ka samay <span class="opt">(optional)</span>
-          <input id="ordTime" type="time" /></label>
-      </div>
-      <label>Khaas baat <span class="opt">(optional — kam meetha, bina pyaaz aadi)</span>
-        <textarea id="ordNote" placeholder="Jaise: coffee kam meethi, sandwich bina pyaaz"></textarea>
-      </label>
-      <div class="order-total"><span>Kul yog</span><b id="formTotal">₹0</b></div>
-      <p class="delivery-note">Payment counter par hoga. Order place karte hi bill/receipt banegi — counter par woh dikha kar apna order le lein.</p>
-      <div class="order-actions">
-        <button class="btn btn-line" id="formBackBtn" type="button">Peeche</button>
+        <p class="bill-note">Delivery yahan nahi hai — delivery chahiye toh cafe se poochh kar tay hoga. Yahan sirf dine-in (cafe mein baith kar) aur pickup (cafe se le jaana) order hai. Koi extra charge nahi judta.</p>
+      </section>
+
+      <section class="co-sec" aria-label="Jaankari">
+        <div class="co-sec-head"><h4><span class="co-num">3</span>Jaankari</h4></div>
+        <div class="order-form">
+          <label>Aapka naam
+            <input id="ordName" type="text" placeholder="Jaise: Rahul Sharma" autocomplete="name" aria-describedby="errOrdName" />
+            <span class="field-error" id="errOrdName" role="alert"></span>
+          </label>
+          <label>Mobile number <span class="opt">(chaaho toh — receipt par rahega)</span>
+            <input id="ordPhone" type="tel" inputmode="tel" placeholder="10 ank ka number" autocomplete="tel" aria-describedby="errOrdPhone" />
+            <span class="field-error" id="errOrdPhone" role="alert"></span>
+          </label>
+          <div>
+            <p style="font-weight:700;margin:0 0 8px">Order kaisa hoga?</p>
+            <div class="type-grid" role="radiogroup" aria-label="Order type">
+              <label class="type-card sel"><input type="radio" name="ordType" value="dinein" checked />
+                <span>Cafe mein baith kar<small>Dine-in — table par khayenge</small></span></label>
+              <label class="type-card"><input type="radio" name="ordType" value="pickup" />
+                <span>Cafe se le jayenge<small>Pickup — counter se le kar jayenge</small></span></label>
+            </div>
+          </div>
+          <div class="two-col" id="dineFields">
+            <label>Table number <span class="opt">(optional)</span>
+              <input id="ordTable" type="text" inputmode="numeric" placeholder="Jaise: 4" /></label>
+            <label>Kitne log <span class="opt">(optional)</span>
+              <input id="ordPeople" type="number" min="1" max="30" inputmode="numeric" placeholder="Jaise: 2" /></label>
+          </div>
+          <div>
+            <p style="font-weight:700;margin:0 0 8px">Order kab chahiye? <span style="color:#b3261e">*</span></p>
+            <div class="when-grid" role="radiogroup" aria-label="Order kab chahiye">
+              <label class="type-card" id="whenNowCard"><input type="radio" name="ordWhen" value="now" />
+                <span>Abhi chahiye<small>15 minute mein taiyaar rakhein</small></span></label>
+              <label class="type-card" id="whenCustomCard"><input type="radio" name="ordWhen" value="custom" />
+                <span>Apna samay chunein<small>Cafe subah 9 – raat 10 khula hai</small></span></label>
+            </div>
+            <label id="wantedTimeWrap" style="margin-top:12px" hidden>Chahiye wala samay
+              <input id="ordWantedTime" type="time" min="09:00" max="22:00" aria-describedby="errOrdWhen" />
+            </label>
+            <span class="field-error" id="errOrdWhen" role="alert"></span>
+          </div>
+          <label>Khaas baat <span class="opt">(optional — kam meetha, bina pyaaz aadi)</span>
+            <textarea id="ordNote" placeholder="Jaise: coffee kam meethi, sandwich bina pyaaz"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="co-sec" aria-label="Payment">
+        <div class="co-sec-head"><h4><span class="co-num">4</span>Payment</h4></div>
+        <div class="pay-line">
+          <p><b>Counter par payment</b> — online payment yahan nahi hai.
+          <small>Order place karte hi receipt par ek 4-number ka PIN milega. Counter par woh PIN batayein, cafe wala PIN mila kar hi order dega.</small></p>
+        </div>
+      </section>
+
+      <div class="checkout-bar">
+        <div class="bar-total"><span>Kul yog</span><b id="barTotal">₹0</b></div>
         <button class="btn btn-wa" id="placeOrderBtn" type="submit"><span class="btn-label">Order Place Karein</span></button>
       </div>
     </form>
 
     <div id="orderReceiptView" hidden>
       <div class="receipt" id="receiptBox"></div>
+      <p class="status-line" id="statusLine" role="status"></p>
+      <div class="order-actions status-actions">
+        <button class="btn btn-dark" id="statusBtn" type="button">Status dekhein</button>
+        <button class="btn btn-line" id="printReceiptBtn" type="button">Print / Save Karein</button>
+      </div>
+      <div class="order-actions">
+        <button class="btn btn-line" id="copyReceiptBtn" type="button">Order Copy Karein</button>
+        <a class="btn btn-wa" id="waShareBtn" href="https://wa.me/?text=" target="_blank" rel="noopener">Cafe ko bhejo (WhatsApp)</a>
+      </div>
       <div class="wa-msg-wrap" id="waMsgWrap" hidden>
         <p style="color:var(--muted);margin:16px 0 10px">Demo mein koi asal WhatsApp number nahi juda hai, isliye message yahin taiyaar karke dikha rahe hain. Asal client ki site par yahi order ek tap mein cafe ke WhatsApp par jayega:</p>
         <div class="msg-box" id="waMsgBox"></div>
       </div>
-      <div class="order-actions">
-        <button class="btn btn-dark" id="printReceiptBtn" type="button">Print / Save Karein</button>
-        <button class="btn btn-line" id="copyReceiptBtn" type="button">Order Copy Karein</button>
-      </div>
-      <div class="order-actions">
-        <a class="btn btn-wa" id="waShareBtn" href="https://wa.me/?text=" target="_blank" rel="noopener">Cafe ko bhejo (WhatsApp)</a>
-        <button class="btn btn-line" id="newOrderBtn" type="button">Naya Order</button>
-      </div>
       <p class="delivery-note" style="text-align:center">Demo mein cafe ka koi fixed number nahi hai — WhatsApp khulne par cafe ka number khud chunein. Asal client ki site par yahi button seedha cafe ke number par jayega.</p>
       <div class="order-actions">
         <button class="btn btn-line" id="waReceiptBtn" type="button">WhatsApp Message Dekhein</button>
+        <button class="btn btn-line" id="newOrderBtn" type="button">Naya Order</button>
       </div>
     </div>
   </div>
@@ -1049,6 +1176,7 @@
     document.getElementById('trayCount').textContent=t.count+(t.count===1?' item':' items');
     document.getElementById('trayTotal').textContent='₹'+t.total;
     tray.classList.toggle('show',t.count>0);
+    document.body.classList.toggle('has-tray',t.count>0);
   }
   document.querySelectorAll('.add-btn').forEach(function(btn){
     btn.addEventListener('click',function(){
@@ -1108,10 +1236,10 @@
         showToast('Menu se Add dabaiye, phir order place karein');
         return;
       }
-      openOrder('cart');
+      openOrder('checkout');
     });
   });
-  tray.addEventListener('click',function(){openOrder('cart');});
+  tray.addEventListener('click',function(){openOrder('checkout');});
 
   
 
@@ -1121,7 +1249,7 @@
   /* Backend deploy hone par yahan uska URL bhar dein, jaise 'https://...onrender.com'.
      Khaali hai toh demo mode: order isi device par save hota hai aur isi device
      par cafe.html kholne se cafe panel mein dikhta hai. */
-  var ORDER_API_URL='';
+  var ORDER_API_URL='https://pahadi-cup-orders.onrender.com';
   var orderChannel=null;
   try{orderChannel=new BroadcastChannel('pahadi-orders');}catch(e){}
   function saveOrderLocal(receipt){
@@ -1141,14 +1269,15 @@
       .map(function(k){return {name:k,price:order[k].price,qty:order[k].qty};});
   }
   function showOrderStep(step){
-    document.getElementById('orderCartView').hidden=step!=='cart';
-    document.getElementById('orderFormView').hidden=step!=='form';
+    document.getElementById('orderFormView').hidden=step!=='checkout';
     document.getElementById('orderReceiptView').hidden=step!=='receipt';
-    orderModal.querySelectorAll('.order-steps span').forEach(function(s){
-      s.classList.toggle('on',s.getAttribute('data-step')===step);
+    orderModal.querySelectorAll('.order-steps span').forEach(function(sp){
+      sp.classList.toggle('on',sp.getAttribute('data-step')===step);
     });
-    document.getElementById('orderTitle').textContent=
-      step==='cart'?'Aapka order':step==='form'?'Order ki jaankari':'Bill / Receipt';
+    document.getElementById('orderTitle').textContent=step==='receipt'?'Bill / Receipt':'Checkout';
+    document.getElementById('orderSub').textContent=step==='receipt'
+      ?'Pahadi Cup Café, Dehradun · Counter par PIN batayein'
+      :'Pahadi Cup Café, Dehradun · Dine-in / Pickup order';
     var sheet=orderModal.querySelector('.sheet'); if(sheet)sheet.scrollTop=0;
   }
   function renderCart(){
@@ -1165,8 +1294,9 @@
       }).join('');
     }
     document.getElementById('cartTotal').textContent='₹'+t.total;
-    document.getElementById('formTotal').textContent='₹'+t.total;
-    document.getElementById('cartNextBtn').disabled=items.length===0;
+    document.getElementById('billItems').textContent='₹'+t.total;
+    document.getElementById('barTotal').textContent='₹'+t.total;
+    document.getElementById('placeOrderBtn').disabled=items.length===0;
     list.querySelectorAll('[data-inc]').forEach(function(b){b.addEventListener('click',function(){
       order[b.getAttribute('data-inc')].qty++; refreshTray(); renderCart();
     });});
@@ -1177,7 +1307,7 @@
     });});
   }
   function openOrder(step){
-    renderCart(); showOrderStep(step||'cart');
+    renderCart(); showOrderStep(step||'checkout');
     orderModal.classList.add('open');
   }
   function closeOrder(){
@@ -1191,28 +1321,41 @@
   document.getElementById('cartMoreBtn').addEventListener('click',function(){
     closeOrder(); document.getElementById('menu').scrollIntoView({behavior:'smooth'});
   });
-  document.getElementById('cartNextBtn').addEventListener('click',function(){
-    if(cartItems().length===0){showToast('Pehle menu se kuch jodein');return;}
-    renderCart(); showOrderStep('form');
-    setTimeout(function(){document.getElementById('ordName').focus();},60);
-  });
-  document.getElementById('formBackBtn').addEventListener('click',function(){renderCart();showOrderStep('cart');});
   orderModal.querySelectorAll('input[name="ordType"]').forEach(function(r){
     r.addEventListener('change',function(){
       var dine=document.querySelector('input[name="ordType"]:checked').value==='dinein';
       document.getElementById('dineFields').hidden=!dine;
-      document.getElementById('pickupFields').hidden=dine;
       orderModal.querySelectorAll('.type-card').forEach(function(c){
         c.classList.toggle('sel',c.querySelector('input').checked);
       });
     });
   });
+  orderModal.querySelectorAll('input[name="ordWhen"]').forEach(function(r){
+    r.addEventListener('change',function(){
+      var custom=document.querySelector('input[name="ordWhen"]:checked').value==='custom';
+      document.getElementById('wantedTimeWrap').hidden=!custom;
+      document.getElementById('whenNowCard').classList.toggle('sel',!custom);
+      document.getElementById('whenCustomCard').classList.toggle('sel',custom);
+      ordClearError(document.getElementById('ordWantedTime'),'errOrdWhen');
+      if(custom)setTimeout(function(){document.getElementById('ordWantedTime').focus();},60);
+    });
+  });
+  function wantedLabel(iso){
+    if(!iso)return '';
+    var d=new Date(iso);
+    return d.toLocaleString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true});
+  }
+  function makeOrderPin(){
+    var a=new Uint32Array(1);
+    if(window.crypto&&crypto.getRandomValues){crypto.getRandomValues(a);return String(1000+(a[0]%9000));}
+    return String(1000+Math.floor(Math.random()*9000));
+  }
   function ordFieldError(input,errId,text){
     var err=document.getElementById(errId);
     if(err){err.textContent=text;err.classList.add('show');}
     input.setAttribute('aria-invalid','true');
     input.classList.remove('shake');void input.offsetWidth;input.classList.add('shake');
-    showToast(text);input.focus();
+    showToast(text);input.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){input.focus({preventScroll:true});},250);
   }
   function ordClearError(input,errId){
     var err=document.getElementById(errId);
@@ -1236,7 +1379,9 @@
     if(r.phone)lines.push('Mobile: '+r.phone);
     lines.push(r.type==='dinein'
       ? 'Dine-in (cafe mein baith kar)'+(r.table?' · Table '+r.table:'')+(r.people?' · '+r.people+' log':'')
-      : 'Pickup (cafe se le jayenge)'+(r.time?' · Aane ka samay '+r.time:''));
+      : 'Pickup (cafe se le jayenge)');
+    if(r.wantedAt)lines.push('Order chahiye: '+wantedLabel(r.wantedAt)+' baje');
+    if(r.pin)lines.push('Order PIN: '+r.pin+' (counter par ye PIN batayein)');
     lines.push('');
     r.items.forEach(function(it){lines.push(it.name+' × '+it.qty+' — ₹'+(it.price*it.qty));});
     lines.push('Kul yog: ₹'+r.total);
@@ -1255,7 +1400,7 @@
     }).join('');
     var typeLine=r.type==='dinein'
       ? 'Dine-in — cafe mein baith kar'+(r.table?' · Table '+esc(r.table):'')+(r.people?' · '+esc(r.people)+' log':'')
-      : 'Pickup — cafe se le jayenge'+(r.time?' · Aane ka samay '+esc(r.time):'');
+      : 'Pickup — cafe se le jayenge';
     document.getElementById('receiptBox').innerHTML=
       '<div class="r-head"><div class="r-cafe">Pahadi Cup Café</div>'+
       '<span class="r-demo">DEMO RECEIPT</span>'+
@@ -1266,18 +1411,22 @@
       '<div><span>Naam</span><b>'+esc(r.name)+'</b></div>'+
       (r.phone?'<div><span>Mobile</span><b>'+esc(r.phone)+'</b></div>':'')+
       '<div><span>Order type</span><b>'+typeLine+'</b></div>'+
+      (r.wantedAt?'<div><span>Order chahiye</span><b>'+esc(wantedLabel(r.wantedAt))+' baje</b></div>':'')+
       (r.note?'<div><span>Khaas baat</span><b>'+esc(r.note)+'</b></div>':'')+
       '</div>'+
       '<table><thead><tr><th>Cheez</th><th>Qty</th><th>Rakam</th></tr></thead><tbody>'+rows+'</tbody></table>'+
       '<div class="r-total"><span>Kul yog</span><span>₹'+r.total+'</span></div>'+
       '<p class="r-note">Daam demo menu ke hisaab se hain. Payment counter par hoga — online payment yahan nahi hai.</p>'+
-      '<div class="r-counter">Counter par ye receipt dikhayein, apna order le lein.</div>'+
+      (r.pin?'<div class="r-pin"><span>Counter par ye PIN batayein</span><b>'+esc(r.pin)+'</b><span>Cafe wala PIN mila kar hi order dega</span></div>':'')+
+      (r.wantedAt?'<div class="r-when"><span>Order chahiye</span>'+esc(wantedLabel(r.wantedAt))+' baje</div>':'')+
+      '<div class="r-counter">Counter par ye receipt aur PIN dikhayein, apna order le lein.</div>'+
       '<p class="r-note">'+(r.deliveryState==='sent'
         ? 'Order cafe ko bhej diya gaya hai — cafe panel par live dikh raha hoga.'
         : r.deliveryState==='failed'
         ? 'Order cafe tak nahi pahuncha (backend band ya slow hai). Order isi device par save hai — neeche wale WhatsApp button se cafe ko bhejein, ya counter par ye receipt dikhayein.'
         : 'Demo mode — order isi device par save hua hai, cafe panel (cafe.html) isi device par kholne se dikhega. Asal cafe ki site par order seedha cafe ke panel par jayega.')+'</p>';
     document.getElementById('waMsgWrap').hidden=true;
+    document.getElementById('statusLine').textContent='';
     var share=document.getElementById('waShareBtn');
     if(share)share.href='https://wa.me/?text='+encodeURIComponent(receiptText(r));
   }
@@ -1299,7 +1448,7 @@
     e.preventDefault();
     var nameEl=document.getElementById('ordName'), phoneEl=document.getElementById('ordPhone');
     var name=nameEl.value.trim(), phoneRaw=phoneEl.value.trim();
-    if(cartItems().length===0){showToast('Order khaali hai — pehle menu se jodein');showOrderStep('cart');return;}
+    if(cartItems().length===0){showToast('Order khaali hai — pehle menu se jodein');document.getElementById('cartList').scrollIntoView({behavior:'smooth',block:'center'});return;}
     if(!name){ordFieldError(nameEl,'errOrdName','Apna naam likh dein — receipt par wahi aayega');return;}
     ordClearError(nameEl,'errOrdName');
     var phone='';
@@ -1312,6 +1461,31 @@
       phone=digits;
     }
     ordClearError(phoneEl,'errOrdPhone');
+    var whenEl=document.querySelector('input[name="ordWhen"]:checked');
+    var wantedTimeEl=document.getElementById('ordWantedTime');
+    if(!whenEl){
+      ordFieldError(wantedTimeEl,'errOrdWhen','Order kab chahiye, woh samay chunein — bina samay order nahi banega');
+      document.getElementById('whenNowCard').scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    var wanted=new Date();
+    if(whenEl.value==='now'){
+      wanted=new Date(Date.now()+15*60*1000);
+    }else{
+      if(!wantedTimeEl.value){
+        ordFieldError(wantedTimeEl,'errOrdWhen','Chahiye wala samay likh dein');return;
+      }
+      var hm=wantedTimeEl.value.split(':');
+      wanted.setHours(Number(hm[0]),Number(hm[1]),0,0);
+      if(wanted.getTime()<Date.now()-5*60*1000){
+        ordFieldError(wantedTimeEl,'errOrdWhen','Woh samay beet gaya hai — aane wala samay chunein');return;
+      }
+    }
+    var wMins=wanted.getHours()*60+wanted.getMinutes();
+    if(wMins<9*60||wMins>22*60){
+      ordFieldError(wantedTimeEl,'errOrdWhen','Cafe subah 9 se raat 10 tak khula hai — usi beech ka samay chunein');return;
+    }
+    ordClearError(wantedTimeEl,'errOrdWhen');
     var type=document.querySelector('input[name="ordType"]:checked').value;
     var now=new Date();
     var receipt={
@@ -1320,7 +1494,9 @@
       name:name, phone:phone, type:type,
       table:type==='dinein'?document.getElementById('ordTable').value.trim():'',
       people:type==='dinein'?document.getElementById('ordPeople').value.trim():'',
-      time:type==='pickup'?document.getElementById('ordTime').value:'',
+      time:wantedLabel(wanted.toISOString()),
+      wantedAt:wanted.toISOString(),
+      pin:makeOrderPin(),
       note:document.getElementById('ordNote').value.trim(),
       items:cartItems(), total:orderTotals().total
     };
@@ -1343,7 +1519,7 @@
       fetch(ORDER_API_URL.replace(/\/$/,'')+'/api/orders',{
         method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({name:receipt.name,phone:receipt.phone,type:receipt.type,
-          table:receipt.table,people:receipt.people,time:receipt.time,note:receipt.note,
+          table:receipt.table,people:receipt.people,time:receipt.time,wantedAt:receipt.wantedAt,note:receipt.note,
           items:receipt.items.map(function(it){return {name:it.name,qty:it.qty};}),
           total:receipt.total}),
         signal:ctrl?ctrl.signal:undefined
@@ -1355,6 +1531,8 @@
           receipt.number=r.data.order.number;
           receipt.total=r.data.order.total;
           receipt.status=r.data.order.status;
+          if(r.data.order.pin)receipt.pin=r.data.order.pin;
+          if(r.data.order.wantedAt)receipt.wantedAt=r.data.order.wantedAt;
           receipt.deliveryState='sent';
         }else{
           receipt.deliveryState='failed';
@@ -1371,6 +1549,26 @@
       var sp=document.createElement('span');sp.className='spinner';sp.setAttribute('aria-hidden','true');btn.prepend(sp);
       setTimeout(function(){label.textContent='✓ Order place ho gaya';setTimeout(sendToBackend,450);},700);
     }else sendToBackend();
+  });
+  var STATUS_LABEL={'naya':'Naya — cafe ko mil gaya hai','ban-raha-hai':'Ban raha hai','taiyaar':'Taiyaar hai — counter par PIN bata kar le lein','de-diya':'De diya gaya','radd':'Radd ho gaya'};
+  document.getElementById('statusBtn').addEventListener('click',function(){
+    if(!currentReceipt)return;
+    var line=document.getElementById('statusLine'), r=currentReceipt;
+    line.textContent='Status dekh rahe hain…';
+    function show(st){line.textContent='Status: '+(STATUS_LABEL[st]||st);}
+    if(!ORDER_API_URL||r.deliveryState==='demo'||r.deliveryState==='failed'){
+      var all=[];try{all=JSON.parse(localStorage.getItem('pahadi-orders')||'[]');}catch(e){}
+      var found=all.filter(function(o){return o.number===r.number;})[0];
+      show(found&&found.status?found.status:(r.status||'naya'));
+      return;
+    }
+    fetch(ORDER_API_URL.replace(/\/$/,'')+'/api/orders/'+encodeURIComponent(r.number)+'/status?pin='+encodeURIComponent(r.pin||''))
+      .then(function(res){return res.json().then(function(d){return {ok:res.ok,d:d};});})
+      .then(function(x){
+        if(x.ok&&x.d.status){r.status=x.d.status;show(x.d.status);}
+        else line.textContent='Status nahi mila — order number ya PIN sahi nahi hai';
+      })
+      .catch(function(){line.textContent='Status nahi mila — backend band ya slow hai, thodi der baad dekhein';});
   });
   document.getElementById('printReceiptBtn').addEventListener('click',function(){window.print();});
   document.getElementById('copyReceiptBtn').addEventListener('click',function(){
@@ -1391,7 +1589,9 @@
     var r=currentReceipt;
     var lines=['Namaste! Mera order place ho gaya hai.','Order number: '+r.number,'Naam: '+r.name,
       r.type==='dinein'?'Dine-in (cafe mein baith kar)'+(r.table?', Table '+r.table:'')+(r.people?', '+r.people+' log':'')
-                      :'Pickup (cafe se le jayenge)'+(r.time?', aane ka samay '+r.time:'')];
+                      :'Pickup (cafe se le jayenge)'];
+    if(r.wantedAt)lines.push('Order chahiye: '+wantedLabel(r.wantedAt)+' baje');
+    if(r.pin)lines.push('Order PIN: '+r.pin);
     r.items.forEach(function(it){lines.push('• '+it.name+' × '+it.qty+' — ₹'+(it.price*it.qty));});
     lines.push('Kul yog: ₹'+r.total);
     if(r.note)lines.push('Khaas baat: '+r.note);
