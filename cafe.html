@@ -85,6 +85,29 @@
   .sum-card.is-late b{color:var(--red)}
   .sum-card.is-late.has-late{border-color:var(--red);background:var(--red-bg)}
   .sum-card.is-done b{color:var(--ok)}
+  .sum-card.is-pending{border-color:var(--warn);background:var(--warn-bg)}
+  .sum-card.is-pending b{color:var(--warn)}
+
+  /* ---------- Stats: collection aur hisaab, hamesha rehta hai ---------- */
+  .stats{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+  .stats h2{font-size:24px}
+  .stats .stats-sub{color:var(--muted);font-size:14px;margin:4px 0 14px}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .stat{background:var(--paper-2);border-radius:16px;padding:13px 15px;min-width:0}
+  .stat span{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;display:block}
+  .stat b{display:block;font-size:26px;margin-top:2px;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .stat.big{grid-column:span 2;background:var(--green);color:#f5eedd}
+  .stat.big span{color:#cdbd97}
+  .stat.big b{font-size:36px}
+  .stat small{color:var(--muted);font-weight:700;font-size:13.5px}
+  #statTopItem{font-size:21px;overflow-wrap:normal}
+  .week{margin-top:16px;display:grid;gap:7px}
+  .week h3{margin:0 0 2px;font-size:15px}
+  .week-row{display:grid;grid-template-columns:86px 1fr auto;gap:10px;align-items:center;font-size:14px}
+  .week-row .bar{height:16px;border-radius:999px;background:var(--paper-2);overflow:hidden}
+  .week-row .bar i{display:block;height:100%;border-radius:999px;background:var(--amber);min-width:0}
+  .week-row .amt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .week-row .day{color:var(--muted);font-weight:700;white-space:nowrap}
 
   /* ---------- Filter + khoj (chipka rehta hai) ---------- */
   .filterbar{position:sticky;top:10px;z-index:40;margin:16px 0 18px;padding:12px;border:1px solid var(--line);
@@ -145,6 +168,7 @@
   .status-tag.taiyaar{background:var(--wa);color:#fff}
   .status-tag.de-diya{background:var(--ok-bg);color:var(--ok)}
   .status-tag.radd{background:var(--red);color:#fff}
+  .status-tag.payment-baki{background:var(--warn-bg);color:var(--warn);border:1.5px solid var(--warn)}
   html[data-theme="dark"] .status-tag.radd{color:#2b0d0b}
   .oc-wanted{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:13px 0 0;padding:12px 14px;
     background:var(--paper-2);border-radius:15px}
@@ -183,6 +207,9 @@
   .pin-verify input{flex:1;min-width:140px;font-size:18px;letter-spacing:.2em;text-align:center}
   .pin-verify .btn{min-height:52px}
   .pin-verify .field-error{flex-basis:100%}
+  .paid-tick{flex-basis:100%;display:flex;align-items:center;gap:11px;font-weight:800;font-size:16px;
+    padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper-2);cursor:pointer;min-height:52px}
+  .paid-tick input{width:26px;height:26px;min-height:26px;flex:none;accent-color:var(--wa);padding:0}
 
   .empty{text-align:center;color:var(--muted);padding:44px 18px;border:1.5px dashed var(--line);
     border-radius:20px;font-size:16px;background:var(--card)}
@@ -221,6 +248,11 @@
     .head{padding:20px 0 2px}
     .summary{grid-template-columns:1fr 1fr}
     .summary .sum-card:last-child{grid-column:span 2}
+    .stats{padding:15px 13px}
+    .stats-grid{grid-template-columns:1fr 1fr}
+    .stat.big{grid-column:span 2}
+    .stat b{font-size:23px}
+    .week-row{grid-template-columns:74px 1fr auto;gap:8px;font-size:13px}
     .sum-card b{font-size:26px}
     .filterbar{top:8px;padding:10px}
     .order-card{padding:16px 14px}
@@ -287,9 +319,22 @@
         <div class="sum-card is-new"><span>Naye order</span><b id="sumNew">0</b></div>
         <div class="sum-card"><span>Ban rahe hain</span><b id="sumMaking">0</b></div>
         <div class="sum-card"><span>Taiyaar</span><b id="sumReady">0</b></div>
-        <div class="sum-card is-done"><span>Aaj de diye gaye</span><b id="sumDone">0</b><small id="sumDoneTotal">₹0 mile</small></div>
+        <div class="sum-card is-pending"><span>Payment baki</span><b id="sumPending">0</b><small id="sumPendingTotal">₹0 baki</small></div>
         <div class="sum-card is-late" id="sumLateCard"><span>Der wale order</span><b id="sumLate">0</b></div>
       </div>
+
+      <section class="stats" aria-label="Collection aur stats">
+        <h2>Collection aur stats</h2>
+        <p class="stats-sub" id="statsSub">Paid order kataar se hat jate hain, par unka hisaab yahan hamesha rehta hai.</p>
+        <div class="stats-grid">
+          <div class="stat big"><span>Aaj ka collection</span><b id="statTodayCollection">₹0</b><small id="statTodayOrders">Aaj 0 order</small></div>
+          <div class="stat"><span>Kul collection</span><b id="statTotalCollection">₹0</b><small id="statTotalOrders">Kul 0 order</small></div>
+          <div class="stat"><span>Ausat paid order</span><b id="statAverage">₹0</b><small id="statPaidOrders">0 paid order</small></div>
+          <div class="stat"><span>Sabse zyada biki</span><b id="statTopItem">—</b><small id="statTopQty"></small></div>
+          <div class="stat"><span>Radd order</span><b id="statCancelled">0</b><small>Collection mein nahi</small></div>
+        </div>
+        <div class="week" id="weekStats" aria-label="Pichhle 7 din ka collection"></div>
+      </section>
 
       <div class="filterbar">
         <div class="tabs" id="tabs" role="group" aria-label="Order filter">
@@ -297,6 +342,7 @@
           <button class="tab" type="button" data-filter="naya" aria-pressed="false">Naye <span class="n" data-count="naya">0</span></button>
           <button class="tab" type="button" data-filter="ban-raha-hai" aria-pressed="false">Ban rahe <span class="n" data-count="ban-raha-hai">0</span></button>
           <button class="tab" type="button" data-filter="taiyaar" aria-pressed="false">Taiyaar <span class="n" data-count="taiyaar">0</span></button>
+          <button class="tab" type="button" data-filter="payment-baki" aria-pressed="false">Payment baki <span class="n" data-count="payment-baki">0</span></button>
           <button class="tab" type="button" data-filter="ho-gaye" aria-pressed="false">Ho gaye <span class="n" data-count="ho-gaye">0</span></button>
         </div>
         <div class="search" id="searchWrap">
@@ -363,7 +409,7 @@
     ? '<b>Demo mode chal raha hai.</b> Backend abhi live nahi hai, isliye is panel mein <b>isi device</b> par website se kiye gaye order dikhte hain — dusre tab mein order karte hi yahan live aa jayega. Backend deploy hote hi order kisi bhi phone se seedha yahan aayenge, aur panel PIN se khulega.'
     : '<b>Live mode.</b> Order backend se aa rahe hain. Panel PIN se khulta hai taaki order sirf cafe wale ko dikhein.';
 
-  var orders=[], seen={}, firstLoad=true, soundOn=false, audioCtx=null;
+  var orders=[], stats=null, seen={}, firstLoad=true, soundOn=false, audioCtx=null;
   var filter='sab', searchText='', freshUntil={};
   /* Khula PIN box poll par band na ho — haalat yahan bachi rehti hai.
      Customer ka order PIN panel par kabhi nahi dikhta; demo mode mein milan
@@ -416,7 +462,11 @@
     var n=new Date();
     return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate();
   }
-  function isActive(o){return o.status==='naya'||o.status==='ban-raha-hai'||o.status==='taiyaar';}
+  function isPaymentPending(o){return o.status==='de-diya'&&!o.paid;}
+  function isDone(o){return o.status==='radd'||(o.status==='de-diya'&&!!o.paid);}
+  /* Active kataar: banne wale order + payment baki. Paid+de-diya aur radd
+     apne aap kataar se hat kar Ho gaye mein chale jate hain. */
+  function isActive(o){return o.status==='naya'||o.status==='ban-raha-hai'||o.status==='taiyaar'||isPaymentPending(o);}
   function dueMinutes(o){
     if(!o.wantedAt||!isActive(o))return null;
     return Math.round((new Date(o.wantedAt).getTime()-Date.now())/60000);
@@ -424,13 +474,82 @@
   function isLate(o){var d=dueMinutes(o);return d!==null&&d<-1;}
   function matchesFilter(o){
     if(filter==='sab')return true;
-    if(filter==='ho-gaye')return o.status==='de-diya'||o.status==='radd';
+    if(filter==='ho-gaye')return isDone(o);
+    if(filter==='payment-baki')return isPaymentPending(o);
     return o.status===filter;
   }
   function matchesSearch(o){
     if(!searchText)return true;
     var hay=[o.number,o.name,o.phone].join(' ').toLowerCase();
     return hay.indexOf(searchText)!==-1;
+  }
+  function istDay(d){
+    return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+  }
+  function computeLocalStats(){
+    var today=istDay(new Date());
+    var paid=orders.filter(function(o){return o.paid&&o.status==='de-diya';});
+    var totalCollection=paid.reduce(function(s,o){return s+(o.total||0);},0);
+    function dayStats(day){
+      var oc=0,po=0,col=0,can=0;
+      orders.forEach(function(o){
+        if(o.createdAt&&istDay(new Date(o.createdAt))===day){
+          if(o.status==='radd')can++;else oc++;
+        }
+        if(o.paid&&o.paidAt&&istDay(new Date(o.paidAt))===day){po++;col+=o.total||0;}
+      });
+      return {orders:oc,paidOrders:po,collection:col,cancelled:can};
+    }
+    var itemQty={},topItem=null;
+    paid.forEach(function(o){(o.items||[]).forEach(function(it){
+      itemQty[it.name]=(itemQty[it.name]||0)+it.qty;
+    });});
+    Object.keys(itemQty).forEach(function(name){
+      if(!topItem||itemQty[name]>topItem.qty)topItem={name:name,qty:itemQty[name]};
+    });
+    var parts=today.split('-').map(Number), last7Days=[];
+    for(var i=6;i>=0;i--){
+      var day=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]-i)).toISOString().slice(0,10);
+      var ds=dayStats(day);
+      last7Days.push({day:day,orders:ds.orders,paidOrders:ds.paidOrders,collection:ds.collection});
+    }
+    var pending=orders.filter(isPaymentPending), t=dayStats(today);
+    return {
+      storage:demoMode?'demo-device':'memory',
+      today:{day:today,orders:t.orders,paidOrders:t.paidOrders,collection:t.collection,cancelled:t.cancelled},
+      total:{orders:orders.filter(function(o){return o.status!=='radd';}).length,
+        paidOrders:paid.length,collection:totalCollection,
+        cancelled:orders.filter(function(o){return o.status==='radd';}).length},
+      averagePaidOrder:paid.length?Math.round(totalCollection/paid.length):0,
+      topItem:topItem,
+      paymentPending:{orders:pending.length,amount:pending.reduce(function(s,o){return s+(o.total||0);},0)},
+      last7Days:last7Days
+    };
+  }
+  function renderStats(){
+    var st=stats||computeLocalStats();
+    document.getElementById('statTodayCollection').textContent='₹'+st.today.collection;
+    document.getElementById('statTodayOrders').textContent='Aaj '+st.today.orders+' order · '+st.today.paidOrders+' paid';
+    document.getElementById('statTotalCollection').textContent='₹'+st.total.collection;
+    document.getElementById('statTotalOrders').textContent='Kul '+st.total.orders+' order';
+    document.getElementById('statAverage').textContent='₹'+st.averagePaidOrder;
+    document.getElementById('statPaidOrders').textContent=st.total.paidOrders+' paid order';
+    document.getElementById('statTopItem').textContent=st.topItem?st.topItem.name:'—';
+    document.getElementById('statTopQty').textContent=st.topItem?st.topItem.qty+' baar biki (paid)':'Abhi koi paid order nahi';
+    document.getElementById('statCancelled').textContent=st.total.cancelled;
+    document.getElementById('statsSub').textContent=
+      'Paid order kataar se hat jate hain, par unka hisaab yahan hamesha rehta hai.'+
+      (st.storage==='database'?' Order database mein pakke save hain — server restart par bhi rahenge.'
+        :st.storage==='demo-device'?' Demo mode: hisaab isi device ke order se hai.'
+        :' Dhyaan: backend memory mode mein hai — server restart par purana hisaab mit sakta hai, database jodne se pakka ho jayega.');
+    var max=Math.max.apply(null,st.last7Days.map(function(d){return d.collection;}).concat([1]));
+    document.getElementById('weekStats').innerHTML='<h3>Pichhle 7 din ka collection</h3>'+
+      st.last7Days.map(function(d){
+        var label=new Date(d.day+'T12:00:00Z').toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short'});
+        return '<div class="week-row"><span class="day">'+esc(label)+'</span>'+
+          '<span class="bar"><i style="width:'+Math.round(d.collection/max*100)+'%"></i></span>'+
+          '<span class="amt">₹'+d.collection+' · '+d.orders+' order</span></div>';
+      }).join('');
   }
   function phoneLinks(o){
     var digits=String(o.phone||'').replace(/\D/g,'');
@@ -450,14 +569,15 @@
 
     /* Saar: chal rahe order abhi ke, de-diya aaj ke (rakam sirf unhi ki,
        radd wale rakam mein kabhi nahi). */
-    var doneToday=orders.filter(function(o){return o.status==='de-diya'&&isToday(o);});
     var newCount=orders.filter(function(o){return o.status==='naya';}).length;
     var lateCount=orders.filter(isLate).length;
+    var pendingOrders=orders.filter(isPaymentPending);
     document.getElementById('sumNew').textContent=newCount;
     document.getElementById('sumMaking').textContent=orders.filter(function(o){return o.status==='ban-raha-hai';}).length;
     document.getElementById('sumReady').textContent=orders.filter(function(o){return o.status==='taiyaar';}).length;
-    document.getElementById('sumDone').textContent=doneToday.length;
-    document.getElementById('sumDoneTotal').textContent='₹'+doneToday.reduce(function(s,o){return s+(o.total||0);},0)+' mile';
+    document.getElementById('sumPending').textContent=pendingOrders.length;
+    document.getElementById('sumPendingTotal').textContent='₹'+pendingOrders.reduce(function(s,o){return s+(o.total||0);},0)+' baki';
+    renderStats();
     document.getElementById('sumLate').textContent=lateCount;
     document.getElementById('sumLateCard').classList.toggle('has-late',lateCount>0);
     document.title=newCount>0?'('+newCount+' naye) '+BASE_TITLE:BASE_TITLE;
@@ -467,7 +587,8 @@
       'naya':newCount,
       'ban-raha-hai':orders.filter(function(o){return o.status==='ban-raha-hai';}).length,
       'taiyaar':orders.filter(function(o){return o.status==='taiyaar';}).length,
-      'ho-gaye':orders.filter(function(o){return o.status==='de-diya'||o.status==='radd';}).length
+      'payment-baki':pendingOrders.length,
+      'ho-gaye':orders.filter(isDone).length
     };
     document.querySelectorAll('#tabs [data-filter]').forEach(function(btn){
       var f=btn.getAttribute('data-filter');
@@ -523,7 +644,7 @@
       var items=(o.items||[]).map(function(it){
         return '<div><span><span class="qty">×'+it.qty+'</span>'+esc(it.name)+'</span><span>₹'+(it.price*it.qty)+'</span></div>';
       }).join('');
-      var done=o.status==='de-diya'||o.status==='radd';
+      var done=isDone(o), pending=isPaymentPending(o);
       function act(status,label,cls){
         return '<button class="btn '+cls+'" type="button" data-status="'+status+'" data-num="'+esc(o.number)+'">'+label+'</button>';
       }
@@ -533,14 +654,17 @@
       if(o.status==='naya')actionsHtml=act('ban-raha-hai','Ban raha hai','btn-amber')+act('taiyaar','Taiyaar','btn-dark');
       else if(o.status==='ban-raha-hai')actionsHtml=act('taiyaar','Taiyaar','btn-dark');
       else if(o.status==='taiyaar')actionsHtml='<button class="btn btn-amber" type="button" data-give="'+esc(o.number)+'">De diya (PIN milayein)</button>';
+      else if(pending)actionsHtml='<button class="btn btn-amber" type="button" data-pay="'+esc(o.number)+'">Payment mil gaya</button>';
       actionsHtml+='<button class="btn btn-line btn-small" type="button" data-print="'+esc(o.number)+'">Bill print</button>';
-      if(isActive(o))actionsHtml+=act('radd','Radd','btn-line btn-small');
+      if(o.status==='naya'||o.status==='ban-raha-hai'||o.status==='taiyaar')actionsHtml+=act('radd','Radd','btn-line btn-small');
       var verifyState=openVerify[o.number]||null;
       return '<article class="order-card'+(fresh?' fresh':'')+(done?' done':'')+(late?' late':'')+'">'+
         '<div class="oc-head"><span class="oc-num">'+esc(o.number)+'</span>'+
-        '<span class="status-tag '+esc(o.status||'naya')+'">'+esc(STATUS_LABEL[o.status]||o.status||'Naya')+'</span></div>'+
+        '<span class="status-tag '+(pending?'payment-baki':esc(o.status||'naya'))+'">'+
+        esc(pending?'Payment baki':(o.status==='de-diya'&&o.paid?'Paid · De diya':(STATUS_LABEL[o.status]||o.status||'Naya')))+'</span></div>'+
         wantedHtml+
-        '<div class="oc-meta"><div class="oc-who"><b>'+esc(o.name)+'</b>'+typeChip+'</div>'+
+        '<div class="oc-meta"><div class="oc-who"><b>'+esc(o.name||(o.personalClearedAt?'Naam saaf ho gaya (30 din)':'—'))+'</b>'+typeChip+
+        (o.paid?'<span class="chip type-pickup">Payment mil gaya</span>':'')+'</div>'+
         (o.phone?phoneLinks(o):'')+'</div>'+
         (o.note?'<p class="oc-note"><b>Khaas baat:</b> '+esc(o.note)+'</p>':'')+
         '<div class="oc-items">'+items+
@@ -550,6 +674,7 @@
         (o.status==='taiyaar'
           ? '<div class="pin-verify" id="verify-'+esc(o.number)+'"'+(verifyState?'':' hidden')+'>'+
             '<input type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Customer ka PIN" aria-label="Customer ka order PIN" data-pin-input="'+esc(o.number)+'" value="'+esc(verifyState?verifyState.value:'')+'"'+(verifyState&&verifyState.error?' aria-invalid="true"':'')+' />'+
+            '<label class="paid-tick"><input type="checkbox" data-paid-tick="'+esc(o.number)+'"'+(!verifyState||verifyState.paid!==false?' checked':'')+' /> Payment mil gaya</label>'+
             '<button class="btn btn-amber" type="button" data-verify="'+esc(o.number)+'">PIN mila kar de dein</button>'+
             '<span class="field-error'+(verifyState&&verifyState.error?' show':'')+'" role="alert">'+esc(verifyState?verifyState.error:'')+'</span>'+
             '</div>'
@@ -567,16 +692,26 @@
       b.addEventListener('click',function(){
         var num=b.getAttribute('data-give');
         if(openVerify[num])delete openVerify[num];
-        else openVerify[num]={value:'',error:''};
+        else openVerify[num]={value:'',error:'',paid:true};
         render();
         var box=document.getElementById('verify-'+num);
         if(box&&!box.hidden)box.querySelector('input').focus();
       });
     });
+    list.querySelectorAll('[data-paid-tick]').forEach(function(tick){
+      tick.addEventListener('change',function(){
+        var num=tick.getAttribute('data-paid-tick');
+        if(!openVerify[num])openVerify[num]={value:'',error:'',paid:true};
+        openVerify[num].paid=tick.checked;
+      });
+    });
+    list.querySelectorAll('[data-pay]').forEach(function(b){
+      b.addEventListener('click',function(){markPaid(b.getAttribute('data-pay'));});
+    });
     list.querySelectorAll('[data-pin-input]').forEach(function(input){
       input.addEventListener('input',function(){
         var num=input.getAttribute('data-pin-input');
-        if(!openVerify[num])openVerify[num]={value:'',error:''};
+        if(!openVerify[num])openVerify[num]={value:'',error:'',paid:true};
         openVerify[num].value=input.value.replace(/\D/g,'').slice(0,4);
         if(input.value!==openVerify[num].value)input.value=openVerify[num].value;
       });
@@ -589,7 +724,7 @@
       });
     });
     function pinError(num,msg){
-      if(!openVerify[num])openVerify[num]={value:'',error:''};
+      if(!openVerify[num])openVerify[num]={value:'',error:'',paid:true};
       openVerify[num].error=msg;
       render();
       var box=document.getElementById('verify-'+num);
@@ -604,8 +739,11 @@
         var num=b.getAttribute('data-verify');
         var box=document.getElementById('verify-'+num);
         var entered=box.querySelector('input').value.trim();
-        if(!openVerify[num])openVerify[num]={value:entered,error:''};
+        if(!openVerify[num])openVerify[num]={value:entered,error:'',paid:true};
         openVerify[num].value=entered;
+        var tick=box.querySelector('[data-paid-tick]');
+        var paidNow=tick?tick.checked:true;
+        openVerify[num].paid=paidNow;
         if(!entered){pinError(num,'Customer se PIN poochh kar daalein');return;}
         if(demoMode&&demoPins[num]&&entered!==String(demoPins[num])){
           pinError(num,'PIN galat hai, customer se dobara poochhein');return;
@@ -615,12 +753,12 @@
            PIN pata hi nahi hota. Galat ho toh error yahi box mein dikhega. */
         setStatus(num,'de-diya',entered,function(){
           delete openVerify[num];
-          showToast('PIN mil gaya — order de diya');
+          showToast(paidNow?'PIN mil gaya — ho gaya, kataar se hat gaya':'Order de diya — payment baki hai');
         },function(msg){
           pinError(num,msg==='backend'
             ? 'Backend se jud nahi pa raha — thodi der mein dobara koshish karein'
             : 'PIN galat hai, customer se dobara poochhein');
-        });
+        },paidNow);
       });
     });
     orders.forEach(function(o){seen[o.number]=1;});
@@ -659,7 +797,8 @@
         return '<div class="p-row"><span>'+esc(it.name)+' × '+it.qty+'</span><span>₹'+(it.price*it.qty)+'</span></div>';
       }).join('')+'</div>'+
       '<div class="p-row p-total"><span>Kul yog</span><span>₹'+o.total+'</span></div>'+
-      '<div class="p-foot">Payment counter par. Dhanyavaad!</div>';
+      '<div class="p-row"><span>Payment</span><b>'+(o.paid?'Mil gaya':'Baki hai — counter par dein')+'</b></div>'+
+      '<div class="p-foot">Dhanyavaad!</div>';
     window.print();
   }
 
@@ -709,27 +848,50 @@
     }
   }
   function loadLive(){
-    fetch(ORDER_API_URL.replace(/\/$/,'')+'/api/orders',{headers:{'X-Cafe-Pin':pin()}})
+    var base=ORDER_API_URL.replace(/\/$/,'');
+    fetch(base+'/api/orders',{headers:{'X-Cafe-Pin':pin()}})
       .then(function(r){
         if(r.status===401){lockPanel('PIN galat hai — dobara daalein');throw new Error('pin');}
         if(!r.ok)throw new Error('backend');
         return r.json();
       })
-      .then(function(data){setConn(true);arrive(data.orders||[]);})
+      .then(function(data){
+        setConn(true);
+        arrive(data.orders||[]);
+        /* Stats backend se — ho gaye order ka hisaab wahi hamesha rakhta hai.
+           Purana backend stats na de toh isi list se gin lete hain. */
+        return fetch(base+'/api/stats',{headers:{'X-Cafe-Pin':pin()}})
+          .then(function(r){return r.ok?r.json():null;})
+          .then(function(d){stats=d&&d.stats?d.stats:null;renderStats();})
+          .catch(function(){stats=null;renderStats();});
+      })
       .catch(function(e){
         if(e.message!=='pin')setConn(false);
       });
   }
   function load(){ if(demoMode)loadDemo(); else loadLive(); }
-  function setStatus(number,status,orderPin,onOk,onErr){
+  function setStatus(number,status,orderPin,onOk,onErr,paid){
     if(demoMode){
       var all=[];
       try{all=JSON.parse(localStorage.getItem('pahadi-orders')||'[]');}catch(e){all=[];}
-      all.forEach(function(o){if(o.number===number)o.status=status;});
+      var nowIso=new Date().toISOString();
+      all.forEach(function(o){
+        if(o.number!==number)return;
+        o.status=status;
+        if(status==='de-diya'){
+          if(!o.completedAt)o.completedAt=nowIso;
+          if(paid){o.paid=true;o.paidAt=nowIso;}
+        }
+        if(status==='radd'){o.paid=false;o.paidAt=null;o.completedAt=nowIso;}
+      });
       try{
         localStorage.setItem('pahadi-orders',JSON.stringify(all));
         var last=JSON.parse(localStorage.getItem('pahadi-last-order')||'null');
-        if(last&&last.number===number){last.status=status;localStorage.setItem('pahadi-last-order',JSON.stringify(last));}
+        if(last&&last.number===number){
+          last.status=status;
+          if(status==='de-diya'&&paid){last.paid=true;last.paidAt=nowIso;}
+          localStorage.setItem('pahadi-last-order',JSON.stringify(last));
+        }
       }catch(e){}
       try{new BroadcastChannel('pahadi-orders').postMessage({type:'status',number:number});}catch(e){}
       loadDemo();
@@ -738,7 +900,7 @@
     }
     fetch(ORDER_API_URL.replace(/\/$/,'')+'/api/orders/'+encodeURIComponent(number)+'/status',{
       method:'PATCH',headers:{'Content-Type':'application/json','X-Cafe-Pin':pin()},
-      body:JSON.stringify({status:status,orderPin:orderPin||''})
+      body:JSON.stringify({status:status,orderPin:orderPin||'',paid:!!paid})
     }).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
       .then(function(x){
         if(x.ok){loadLive();if(onOk)onOk();else showToast(number+' — '+STATUS_LABEL[status]);}
@@ -749,6 +911,29 @@
         if(onErr)onErr('backend');
         else showToast('Status nahi badla — backend se jud nahi pa raha');
       });
+  }
+
+  function markPaid(number){
+    if(demoMode){
+      var all=[],nowIso=new Date().toISOString();
+      try{all=JSON.parse(localStorage.getItem('pahadi-orders')||'[]');}catch(e){all=[];}
+      all.forEach(function(o){
+        if(o.number===number&&o.status==='de-diya'){o.paid=true;o.paidAt=nowIso;}
+      });
+      try{localStorage.setItem('pahadi-orders',JSON.stringify(all));}catch(e){}
+      loadDemo();
+      showToast('Payment mil gaya — ho gaya, kataar se hat gaya');
+      return;
+    }
+    fetch(ORDER_API_URL.replace(/\/$/,'')+'/api/orders/'+encodeURIComponent(number)+'/payment',{
+      method:'PATCH',headers:{'Content-Type':'application/json','X-Cafe-Pin':pin()},
+      body:JSON.stringify({paid:true})
+    }).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
+      .then(function(x){
+        if(x.ok){loadLive();showToast('Payment mil gaya — ho gaya, kataar se hat gaya');}
+        else showToast((x.d&&x.d.error)||'Payment save nahi hua');
+      })
+      .catch(function(){showToast('Payment save nahi hua — backend se jud nahi pa raha');});
   }
 
   var pollTimer=null;
