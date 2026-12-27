@@ -1,0 +1,1 @@
+{"description":"Pahadi Cup Café demo — website se seedha dine-in/pickup order lene wala bina-dependency Node backend","engines":{"node":">=18"},"main":"server.js","name":"pahadi-cup-order-backend","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
