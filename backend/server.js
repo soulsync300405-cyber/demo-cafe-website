@@ -83,6 +83,14 @@ function pinMatches(given, actual) {
   const a = Buffer.from(String(given || "")), b = Buffer.from(String(actual || ""));
   return a.length === b.length && a.length > 0 && crypto.timingSafeEqual(a, b);
 }
+function publicOrder(order, includePin) {
+  /* Order PIN sirf customer ko order banne ke jawab mein milta hai (receipt).
+     Cafe panel ki list/status jawab mein PIN kabhi nahi jayega — cafe wala
+     customer se PIN poochh kar daalega, milan yahin peeche hoga. */
+  const copy = { ...order };
+  if (!includePin) delete copy.pin;
+  return copy;
+}
 /* Cafe ka samay Bharat (Asia/Kolkata) ke hisaab se subah 9 – raat 10.
    Server kahin bhi ho (Render UTC hota hai), jaanch hamesha IST mein hogi. */
 function istParts(date) {
@@ -206,13 +214,13 @@ const server = http.createServer(async (req, res) => {
       };
       order.number = order.id;
       orders.unshift(order);
-      return send(req, res, 201, { ok: true, order });
+      return send(req, res, 201, { ok: true, order: publicOrder(order, true) });
     }
 
     if (req.method === "GET" && path === "/api/orders") {
       if (!CAFE_PIN) return send(req, res, 503, { error: "Server par CAFE_PIN set nahi hai" });
       if (!pinOk(req)) return send(req, res, 401, { error: "Sahi cafe PIN dein" });
-      return send(req, res, 200, { ok: true, orders });
+      return send(req, res, 200, { ok: true, orders: orders.map(o => publicOrder(o, false)) });
     }
 
     const statusMatch = path.match(/^\/api\/orders\/([^/]+)\/status$/);
@@ -242,7 +250,7 @@ const server = http.createServer(async (req, res) => {
         return send(req, res, 403, { error: "Customer ka order PIN sahi nahi hai — PIN milan ho tabhi order de diya hoga" });
       order.status = body.status;
       order.updatedAt = new Date().toISOString();
-      return send(req, res, 200, { ok: true, order });
+      return send(req, res, 200, { ok: true, order: publicOrder(order, false) });
     }
 
     return send(req, res, 404, { error: "Ye raasta nahi hai" });
