@@ -17,50 +17,99 @@
 <style>
   :root{--green:#173d2c;--green-2:#0f2c1f;--amber:#e8a33d;--amber-2:#c97f1e;--wa:#1faa55;
     --ease-out:cubic-bezier(.22,1,.36,1);--dur:260ms}
-  html[data-theme="light"]{color-scheme:light;--paper:#faf6ee;--paper-2:#f1e9d8;--ink:#221a12;--muted:#655542;--card:#fffdf7;--line:#e0d2b6}
-  html[data-theme="dark"]{color-scheme:dark;--paper:#141a16;--paper-2:#1a221c;--ink:#f2ead9;--muted:#bcb096;--card:#1d2620;--line:#35463c}
+  html[data-theme="light"]{color-scheme:light;--paper:#faf6ee;--paper-2:#f1e9d8;--ink:#221a12;--muted:#655542;--card:#fffdf7;--line:#e0d2b6;
+    --red:#b3261e;--red-bg:#fbeae8;--ok:#14713c;--ok-bg:#e4f3e8;--warn:#9a5b00;--warn-bg:#fdf0d5}
+  html[data-theme="dark"]{color-scheme:dark;--paper:#141a16;--paper-2:#1a221c;--ink:#f2ead9;--muted:#bcb096;--card:#1d2620;--line:#35463c;
+    --red:#f2b8b5;--red-bg:#3a201d;--ok:#7fd6a4;--ok-bg:#173325;--warn:#f5c26b;--warn-bg:#38290f}
   *{box-sizing:border-box}
   body{margin:0;font-family:"DM Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;
     transition:background-color var(--dur) var(--ease-out),color var(--dur) var(--ease-out)}
-  .wrap{max-width:920px;margin:0 auto;padding:0 18px 60px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 60px}
   h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.12;margin:0}
   button{font:inherit;cursor:pointer}
   .demo-banner{background:var(--amber);color:#2b1a02;text-align:center;padding:10px 16px;font-weight:700;font-size:14.5px}
   .demo-banner .tag{display:inline-block;background:#2b1a02;color:var(--amber);border-radius:999px;padding:1px 10px;font-size:12px;letter-spacing:.08em;margin-right:8px}
+
+  /* ---------- Header: counter wala upar ka hissa ---------- */
   header.nav{background:var(--green-2);color:#f5eedd}
-  html[data-theme="light"] header.nav{background:rgba(250,246,238,.92);color:var(--ink);border-bottom:1px solid var(--line)}
-  .nav-in{display:flex;align-items:center;gap:14px;padding:12px 0}
+  html[data-theme="light"] header.nav{background:#fffdf7;color:var(--ink);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-height:44px}
   .brand .cup{width:38px;height:38px;border-radius:11px;background:var(--amber);display:grid;place-items:center;flex:none}
   .brand b{font-family:"DM Serif Display",serif;font-weight:400;font-size:20px;white-space:nowrap}
   .brand small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#cdbd97}
   html[data-theme="light"] .brand small{color:var(--muted)}
-  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
-  .theme-toggle{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);
-    border:1.5px solid rgba(245,238,221,.4);color:#f5eedd;transition:transform var(--dur) var(--ease-out)}
+  .clock{text-align:center;line-height:1.15;padding:6px 14px;border:1.5px solid rgba(245,238,221,.35);border-radius:14px}
+  html[data-theme="light"] .clock{border-color:var(--line)}
+  .clock b{font-size:21px;font-weight:900;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  .clock small{display:block;font-size:11.5px;color:#cdbd97;text-transform:capitalize}
+  html[data-theme="light"] .clock small{color:var(--muted)}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .live-dot{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;min-height:44px;
+    padding:8px 14px;border-radius:999px;border:1.5px solid rgba(245,238,221,.35)}
+  html[data-theme="light"] .live-dot{border-color:var(--line)}
+  .live-dot i{width:10px;height:10px;border-radius:50%;background:#4ade80;flex:none;
+    box-shadow:0 0 0 0 rgba(74,222,128,.5);animation:pulse 2.2s ease-out infinite}
+  .live-dot.down i{background:#f87171;animation:none;box-shadow:none}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+  .hbtn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 15px;border-radius:999px;
+    border:1.5px solid rgba(245,238,221,.4);background:rgba(255,255,255,.06);color:inherit;
+    font-weight:700;font-size:14px;text-decoration:none;transition:transform var(--dur) var(--ease-out)}
+  html[data-theme="light"] .hbtn{border-color:var(--line);background:rgba(201,127,30,.07)}
+  .hbtn:active{transform:scale(.96)}
+  .hbtn[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#2b1a02}
+  .theme-toggle{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;
+    background:rgba(255,255,255,.08);border:1.5px solid rgba(245,238,221,.4);color:#f5eedd;
+    transition:transform var(--dur) var(--ease-out)}
   html[data-theme="light"] .theme-toggle{background:rgba(201,127,30,.10);border-color:var(--line);color:var(--amber-2)}
   .theme-toggle:active{transform:scale(.93)}
   .theme-toggle .icon-sun{display:none}
   html[data-theme="dark"] .theme-toggle .icon-sun{display:block}
   html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
-  .back{white-space:nowrap;color:inherit;text-decoration:none;font-weight:700;border:1.5px solid rgba(245,238,221,.45);
-    border-radius:999px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
-  html[data-theme="light"] .back{border-color:var(--line)}
-  .head{padding:34px 0 8px}
-  .kicker{color:var(--amber-2);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;margin:0 0 8px}
+
+  .head{padding:26px 0 4px}
+  .kicker{color:var(--amber-2);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;margin:0 0 6px}
   html[data-theme="dark"] .kicker{color:var(--amber)}
-  h1{font-size:clamp(32px,6vw,46px)}
-  .lead{color:var(--muted);font-size:16.5px;max-width:640px}
-  .mode-note{border:1.5px dashed var(--amber);border-radius:16px;padding:14px 16px;margin:18px 0;font-size:15px;background:color-mix(in srgb,var(--amber) 9%,var(--card))}
-  .summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0}
-  @media(max-width:560px){.summary{grid-template-columns:1fr 1fr}.back{padding:10px 12px;font-size:14px}.brand b{font-size:17px}}
-  .sum-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
-  .sum-card span{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
-  .sum-card b{display:block;font-size:27px;margin-top:2px}
-  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 18px}
-  .live-dot{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px}
-  .live-dot i{width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.5);animation:pulse 2.2s ease-out infinite}
-  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+  h1{font-size:clamp(30px,5vw,42px)}
+  .lead{color:var(--muted);font-size:16px;max-width:680px;margin:8px 0 0}
+  .mode-note{border:1.5px dashed var(--amber);border-radius:16px;padding:13px 16px;margin:16px 0 0;font-size:15px;
+    background:color-mix(in srgb,var(--amber) 9%,var(--card))}
+
+  /* ---------- Saar ---------- */
+  .summary{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0 0}
+  .sum-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-width:0}
+  .sum-card span{color:var(--muted);font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;display:block}
+  .sum-card b{display:block;font-size:30px;margin-top:2px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .sum-card small{color:var(--muted);font-weight:700;font-size:14px}
+  .sum-card.is-new{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 12%,var(--card))}
+  .sum-card.is-late b{color:var(--red)}
+  .sum-card.is-late.has-late{border-color:var(--red);background:var(--red-bg)}
+  .sum-card.is-done b{color:var(--ok)}
+
+  /* ---------- Filter + khoj (chipka rehta hai) ---------- */
+  .filterbar{position:sticky;top:10px;z-index:40;margin:16px 0 18px;padding:12px;border:1px solid var(--line);
+    border-radius:18px;background:var(--card);box-shadow:0 10px 28px rgba(20,14,4,.10)}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 17px;border-radius:999px;
+    border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:800;font-size:15px;
+    transition:transform var(--dur) var(--ease-out),background-color var(--dur) var(--ease-out)}
+  .tab:active{transform:scale(.96)}
+  .tab .n{background:var(--paper-2);border-radius:999px;padding:1px 9px;font-size:13px;font-variant-numeric:tabular-nums}
+  .tab[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#f5eedd}
+  .tab[aria-pressed="true"] .n{background:rgba(255,255,255,.18)}
+  .search{position:relative;margin-top:10px}
+  .search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+  .search input{padding-left:44px;padding-right:52px;border-radius:999px}
+  .search-clear{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:none;
+    border-radius:50%;background:var(--paper-2);color:var(--ink);font-size:17px;font-weight:900;display:none;place-items:center}
+  .search.has-text .search-clear{display:grid}
+
+  .conn-banner{display:none;align-items:center;gap:12px;flex-wrap:wrap;border:1.5px solid var(--red);
+    background:var(--red-bg);border-radius:16px;padding:13px 16px;margin:0 0 16px;font-weight:700}
+  .conn-banner.show{display:flex}
+  .conn-banner .btn{margin-left:auto}
+
   .btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:999px;padding:12px 20px;
     font-weight:700;font-size:15.5px;min-height:48px;text-decoration:none;justify-content:center;
     transition:transform var(--dur) var(--ease-out),background-color var(--dur) var(--ease-out)}
@@ -68,75 +117,117 @@
   .btn-amber{background:var(--amber);color:#2b1a02}
   .btn-line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
   .btn-dark{background:var(--green);color:#f5eedd}
+
   .pin-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;max-width:440px;margin-top:22px}
   label{font-weight:700;font-size:15px;display:grid;gap:6px}
   input{font:inherit;font-size:16px;padding:13px 15px;border:1.5px solid var(--line);border-radius:13px;
     background:var(--card);color:var(--ink);min-height:50px;width:100%}
   input:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
-  input[aria-invalid="true"]{border-color:#b3261e}
-  .field-error{display:none;color:#b3261e;font-size:14px;font-weight:600}
-  html[data-theme="dark"] .field-error{color:#f2b8b5}
+  input[aria-invalid="true"]{border-color:var(--red)}
+  .field-error{display:none;color:var(--red);font-size:14px;font-weight:600}
   .field-error.show{display:block}
   .shake{animation:shakeX 320ms var(--ease-out)}
   @keyframes shakeX{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}90%{transform:translateX(2px)}}
-  .orders{display:grid;gap:14px}
+
+  /* ---------- Order card ---------- */
+  .orders{display:grid;gap:14px;align-items:start}
+  @media(min-width:920px){.orders{grid-template-columns:1fr 1fr}}
   .order-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;
     transition:border-color var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out)}
-  .order-card.fresh{border-color:var(--amber);box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 35%,transparent)}
+  .order-card.fresh{border-color:var(--amber);box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 40%,transparent)}
   .order-card.done{opacity:.62}
+  .order-card.late{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 22%,transparent)}
   .oc-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
   .oc-num{font-weight:900;font-size:17px}
-  .oc-when{color:var(--muted);font-size:13.5px}
-  .status-tag{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px;background:var(--paper-2);color:var(--ink)}
+  .status-tag{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 13px;background:var(--paper-2);color:var(--ink)}
   .status-tag.naya{background:var(--amber);color:#2b1a02}
   .status-tag.ban-raha-hai{background:#f59e0b;color:#2b1a02}
   .status-tag.taiyaar{background:var(--wa);color:#fff}
-  .status-tag.radd{background:#b3261e;color:#fff}
-  .oc-meta{color:var(--muted);font-size:14.5px;margin:8px 0}
-  .oc-meta b{color:var(--ink)}
-  .oc-items{margin:10px 0;padding:12px 14px;background:var(--paper-2);border-radius:14px;font-size:15px}
-  .oc-items div{display:flex;justify-content:space-between;gap:14px;padding:3px 0}
-  .oc-total{display:flex;justify-content:space-between;font-weight:900;font-size:17px;margin-top:8px}
-  .oc-note{font-size:14.5px;margin-top:8px}
+  .status-tag.de-diya{background:var(--ok-bg);color:var(--ok)}
+  .status-tag.radd{background:var(--red);color:#fff}
+  html[data-theme="dark"] .status-tag.radd{color:#2b0d0b}
+  .oc-wanted{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:13px 0 0;padding:12px 14px;
+    background:var(--paper-2);border-radius:15px}
+  .oc-wanted .w-label{font-size:12px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .oc-wanted .w-time{font-size:27px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+  .due{margin-left:auto;font-weight:900;font-size:14px;border-radius:999px;padding:6px 13px;background:var(--ok-bg);color:var(--ok)}
+  .due.soon{background:var(--warn-bg);color:var(--warn)}
+  .due.late{background:var(--red);color:#fff}
+  html[data-theme="dark"] .due.late{color:#2b0d0b}
+  .oc-meta{margin:13px 0 0;display:grid;gap:8px}
+  .oc-who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .oc-who b{font-size:17px}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;border-radius:999px;
+    padding:5px 12px;background:var(--paper-2);color:var(--ink)}
+  .chip.type-dinein{background:color-mix(in srgb,var(--amber) 22%,var(--card))}
+  .chip.type-pickup{background:var(--ok-bg);color:var(--ok)}
+  .contact{display:flex;gap:8px;flex-wrap:wrap}
+  .contact a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 16px;border-radius:999px;
+    font-weight:800;font-size:14.5px;text-decoration:none;border:1.5px solid var(--line);color:var(--ink)}
+  .contact a.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+  .oc-note{margin:12px 0 0;padding:11px 14px;border-left:4px solid var(--amber);border-radius:0 13px 13px 0;
+    background:color-mix(in srgb,var(--amber) 13%,var(--card));font-size:15px}
+  .oc-items{margin:13px 0 0;padding:12px 14px;background:var(--paper-2);border-radius:14px;font-size:15px}
+  .oc-items div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:4px 0}
+  .qty{display:inline-grid;place-items:center;min-width:30px;height:26px;padding:0 7px;border-radius:8px;
+    background:var(--card);border:1px solid var(--line);font-weight:900;font-size:13.5px;margin-right:8px}
+  .oc-total{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;margin-top:9px;
+    padding-top:9px;border-top:1.5px dashed var(--line)}
+  .oc-total b{font-size:24px;font-variant-numeric:tabular-nums}
+  .oc-arrived{color:var(--muted);font-size:13.5px;margin-top:9px}
   .oc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .oc-actions .btn{min-height:46px;padding:10px 16px;font-size:14.5px;flex:1}
-  .empty{text-align:center;color:var(--muted);padding:38px 16px;border:1.5px dashed var(--line);border-radius:20px;font-size:16px}
+  .oc-actions .btn{min-height:50px;padding:11px 16px;font-size:15px;flex:1}
+  .oc-actions .btn-small{flex:0 1 auto;padding:10px 15px;font-size:13.5px;color:var(--muted)}
+  .pin-verify{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:flex-start}
+  .pin-verify[hidden]{display:none}
+  .pin-verify input{flex:1;min-width:140px;font-size:18px;letter-spacing:.2em;text-align:center}
+  .pin-verify .btn{min-height:52px}
+  .pin-verify .field-error{flex-basis:100%}
+
+  .empty{text-align:center;color:var(--muted);padding:44px 18px;border:1.5px dashed var(--line);
+    border-radius:20px;font-size:16px;background:var(--card)}
+  .empty .big{font-family:"DM Serif Display",serif;font-size:26px;color:var(--ink);display:block;margin-bottom:6px}
+  .empty .btn{margin-top:16px}
   .toast{position:fixed;left:50%;transform:translate(-50%,-160%);top:14px;z-index:90;background:var(--ink);color:var(--paper);
     border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;transition:transform .3s;max-width:92vw;text-align:center}
   .toast.show{transform:translate(-50%,0)}
   footer{color:var(--muted);font-size:14.5px;padding:26px 0 10px}
   footer a{color:inherit}
 
-  .oc-actions .btn-radd{flex:0 1 auto;padding:10px 14px;font-size:13.5px;color:var(--muted)}
-  .oc-wanted{font-weight:900;font-size:16px;margin:8px 0 0}
-  .oc-wanted .due{color:var(--amber-2)}
-  html[data-theme="dark"] .oc-wanted .due{color:var(--amber)}
-  .order-card.late{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.25)}
-  .order-card.late .oc-wanted .due{color:#b3261e}
-  html[data-theme="dark"] .order-card.late .oc-wanted .due{color:#f2b8b5}
-  .pin-verify{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:flex-start}
-  .pin-verify[hidden]{display:none}
-  .pin-verify input{flex:1;min-width:140px;font-size:18px;letter-spacing:.2em;text-align:center}
-  .pin-verify .btn{min-height:52px}
-  .pin-verify .field-error{flex-basis:100%}
-  @media(max-width:560px){
+  /* ---------- Bill print: sirf ek order, PIN kabhi nahi ---------- */
+  #printArea{display:none}
+  @media print{
+    body>*{display:none!important}
+    #printArea{display:block!important;color:#000;font-family:"DM Sans",system-ui,sans-serif;padding:8px}
+    #printArea .p-cafe{font-family:"DM Serif Display",Georgia,serif;font-size:26px;text-align:center}
+    #printArea .p-demo{text-align:center;font-weight:900;letter-spacing:.1em;font-size:12px;margin:4px 0 12px}
+    #printArea .p-row{display:flex;justify-content:space-between;gap:16px;padding:3px 0;font-size:15px}
+    #printArea .p-items{border-top:1.5px dashed #888;border-bottom:1.5px dashed #888;padding:10px 0;margin:10px 0}
+    #printArea .p-total{font-weight:900;font-size:20px}
+    #printArea .p-foot{text-align:center;margin-top:14px;font-size:14px}
+  }
+
+  @media(max-width:760px){
     .wrap{padding:0 14px 48px}
-    .nav-in{gap:6px}
+    .nav-in{gap:9px}
     .brand{gap:7px;min-width:0}
     .brand .cup{width:34px;height:34px}
-    .brand b{font-size:15px}
+    .brand b{font-size:16px}
     .brand small{font-size:9.5px}
-    .nav-right{gap:6px}
-    .theme-toggle{width:40px;height:40px;flex:none}
-    .back{padding:8px 10px;font-size:12.5px}
-    .head{padding:24px 0 4px}
+    .clock{padding:5px 11px}
+    .clock b{font-size:18px}
+    .nav-right{flex-basis:100%;margin-left:0;justify-content:flex-start;flex-wrap:wrap}
+    .nav-right>*{flex:none}
+    .head{padding:20px 0 2px}
     .summary{grid-template-columns:1fr 1fr}
     .summary .sum-card:last-child{grid-column:span 2}
-    .toolbar .btn{flex:1;min-height:48px}
-    .live-dot{flex-basis:100%}
+    .sum-card b{font-size:26px}
+    .filterbar{top:8px;padding:10px}
     .order-card{padding:16px 14px}
+    .oc-wanted .w-time{font-size:24px}
+    .due{margin-left:0}
     .oc-actions{display:grid;grid-template-columns:1fr 1fr}
-    .oc-actions .btn{min-height:50px}
+    .oc-actions .btn{min-height:52px}
     .pin-card{padding:20px 16px}
     footer a{min-height:44px;display:inline-flex;align-items:center}
   }
@@ -152,12 +243,20 @@
         <span class="cup" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2b1a02" stroke-width="2" stroke-linecap="round"><path d="M4 9h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1-1 1.4-1 2.4M12 3c0 1-1 1.4-1 2.4"/></svg></span>
         <span><b>Pahadi Cup Café</b><small>Cafe Panel</small></span>
       </a>
+      <div class="clock" aria-label="Abhi ka samay">
+        <b id="clockTime">--:--</b>
+        <small id="clockDate">Dehradun</small>
+      </div>
       <div class="nav-right">
+        <span class="live-dot" id="liveDot"><i></i><span id="liveText">Live hai</span></span>
+        <button class="hbtn" id="soundBtn" type="button" aria-pressed="false">Awaaz: band</button>
+        <button class="hbtn" id="refreshBtn" type="button">Refresh</button>
+        <button class="hbtn" id="lockBtn" type="button" hidden>Panel band karein</button>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Light mode karein" aria-pressed="false" title="Dark / light mode">
           <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>
           <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
         </button>
-        <a class="back" href="index.html">Website par wapas</a>
+        <a class="hbtn" href="index.html">Website</a>
       </div>
     </div>
   </div>
@@ -167,8 +266,8 @@
   <div class="wrap">
     <div class="head">
       <p class="kicker">Cafe Panel</p>
-      <h1>Live order yahan dikhenge</h1>
-      <p class="lead">Customer website se order place karega, woh seedha is panel par aayega — chahiye-wale samay ki kataar mein, jo pehle chahiye woh upar. Status badalte jaiye — ban raha hai, taiyaar, aur customer ka PIN mila kar de diya.</p>
+      <h1>Aaj ke order</h1>
+      <p class="lead">Website se order seedha yahan aata hai — chahiye-wale samay ki kataar mein, jo pehle chahiye woh upar. Ban raha hai, taiyaar, aur customer ka PIN mila kar de diya.</p>
     </div>
 
     <div class="mode-note" id="modeNote"></div>
@@ -184,17 +283,34 @@
     </form>
 
     <div id="panel" hidden>
-      <div class="summary">
-        <div class="sum-card"><span>Aaj ke order</span><b id="sumCount">0</b></div>
-        <div class="sum-card"><span>Aaj ki kul rakam</span><b id="sumTotal">₹0</b></div>
-        <div class="sum-card"><span>Naye order</span><b id="sumNew">0</b></div>
+      <div class="summary" aria-label="Aaj ka saar">
+        <div class="sum-card is-new"><span>Naye order</span><b id="sumNew">0</b></div>
+        <div class="sum-card"><span>Ban rahe hain</span><b id="sumMaking">0</b></div>
+        <div class="sum-card"><span>Taiyaar</span><b id="sumReady">0</b></div>
+        <div class="sum-card is-done"><span>Aaj de diye gaye</span><b id="sumDone">0</b><small id="sumDoneTotal">₹0 mile</small></div>
+        <div class="sum-card is-late" id="sumLateCard"><span>Der wale order</span><b id="sumLate">0</b></div>
       </div>
-      <div class="toolbar">
-        <span class="live-dot"><i></i><span id="liveText">Live hai — naya order apne aap dikhega</span></span>
-        <button class="btn btn-line" id="soundBtn" type="button" aria-pressed="false">Awaaz: band</button>
-        <button class="btn btn-line" id="refreshBtn" type="button">Abhi refresh karein</button>
-        <button class="btn btn-line" id="lockBtn" type="button" hidden>Panel band karein</button>
+
+      <div class="filterbar">
+        <div class="tabs" id="tabs" role="group" aria-label="Order filter">
+          <button class="tab" type="button" data-filter="sab" aria-pressed="true">Sab <span class="n" data-count="sab">0</span></button>
+          <button class="tab" type="button" data-filter="naya" aria-pressed="false">Naye <span class="n" data-count="naya">0</span></button>
+          <button class="tab" type="button" data-filter="ban-raha-hai" aria-pressed="false">Ban rahe <span class="n" data-count="ban-raha-hai">0</span></button>
+          <button class="tab" type="button" data-filter="taiyaar" aria-pressed="false">Taiyaar <span class="n" data-count="taiyaar">0</span></button>
+          <button class="tab" type="button" data-filter="ho-gaye" aria-pressed="false">Ho gaye <span class="n" data-count="ho-gaye">0</span></button>
+        </div>
+        <div class="search" id="searchWrap">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Naam, order number ya mobile se khojein" aria-label="Order khojein" />
+          <button class="search-clear" id="searchClear" type="button" aria-label="Khoj saaf karein">×</button>
+        </div>
       </div>
+
+      <div class="conn-banner" id="connBanner" role="alert">
+        <span id="connText">Backend se jud nahi pa raha.</span>
+        <button class="btn btn-amber" id="retryBtn" type="button">Dobara koshish karein</button>
+      </div>
+
       <div class="orders" id="orderList"></div>
     </div>
 
@@ -205,6 +321,7 @@
   </div>
 </main>
 <div class="toast" id="toast" role="status"></div>
+<div id="printArea" aria-hidden="true"></div>
 
 <script>
 (function(){
@@ -213,6 +330,7 @@
      Khaali hai toh demo mode: isi device par website se kiye gaye order dikhte hain. */
   var ORDER_API_URL='https://pahadi-cup-orders.onrender.com';
   var STATUS_LABEL={'naya':'Naya','ban-raha-hai':'Ban raha hai','taiyaar':'Taiyaar','de-diya':'De diya','radd':'Radd'};
+  var BASE_TITLE='Cafe Panel — Pahadi Cup Café (Demo)';
   var toast=document.getElementById('toast'),toastTimer=null;
   function showToast(text){toast.textContent=text;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');},2800);}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -229,6 +347,16 @@
     applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true);
   });
 
+  /* Counter ki ghadi — hamesha IST, chahe device kahin ka bhi ho. */
+  function tickClock(){
+    var now=new Date();
+    document.getElementById('clockTime').textContent=
+      now.toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true});
+    document.getElementById('clockDate').textContent=
+      now.toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short'})+' · Dehradun';
+  }
+  tickClock();setInterval(tickClock,1000);
+
   var demoMode=!ORDER_API_URL;
   var modeNote=document.getElementById('modeNote');
   modeNote.innerHTML=demoMode
@@ -236,6 +364,7 @@
     : '<b>Live mode.</b> Order backend se aa rahe hain. Panel PIN se khulta hai taaki order sirf cafe wale ko dikhein.';
 
   var orders=[], seen={}, firstLoad=true, soundOn=false, audioCtx=null;
+  var filter='sab', searchText='', freshUntil={};
   /* Khula PIN box poll par band na ho — haalat yahan bachi rehti hai.
      Customer ka order PIN panel par kabhi nahi dikhta; demo mode mein milan
      ke liye woh sirf is map mein rehta hai, order list/DOM mein nahi. */
@@ -258,9 +387,27 @@
     if(soundOn)beep();
   });
 
+  document.getElementById('tabs').addEventListener('click',function(e){
+    var btn=e.target.closest?e.target.closest('[data-filter]'):null;
+    if(!btn)return;
+    filter=btn.getAttribute('data-filter');
+    render();
+  });
+  var searchInput=document.getElementById('searchInput'), searchWrap=document.getElementById('searchWrap');
+  searchInput.addEventListener('input',function(){
+    searchText=searchInput.value.trim().toLowerCase();
+    searchWrap.classList.toggle('has-text',!!searchText);
+    render();
+  });
+  document.getElementById('searchClear').addEventListener('click',function(){
+    searchInput.value='';searchText='';
+    searchWrap.classList.remove('has-text');
+    render();searchInput.focus();
+  });
+
   function orderWhen(o){
     if(o.when)return o.when;
-    if(o.createdAt)return new Date(o.createdAt).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'numeric',minute:'2-digit',hour12:true});
+    if(o.createdAt)return new Date(o.createdAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',hour:'numeric',minute:'2-digit',hour12:true});
     return '';
   }
   function isToday(o){
@@ -269,65 +416,137 @@
     var n=new Date();
     return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate();
   }
+  function isActive(o){return o.status==='naya'||o.status==='ban-raha-hai'||o.status==='taiyaar';}
+  function dueMinutes(o){
+    if(!o.wantedAt||!isActive(o))return null;
+    return Math.round((new Date(o.wantedAt).getTime()-Date.now())/60000);
+  }
+  function isLate(o){var d=dueMinutes(o);return d!==null&&d<-1;}
+  function matchesFilter(o){
+    if(filter==='sab')return true;
+    if(filter==='ho-gaye')return o.status==='de-diya'||o.status==='radd';
+    return o.status===filter;
+  }
+  function matchesSearch(o){
+    if(!searchText)return true;
+    var hay=[o.number,o.name,o.phone].join(' ').toLowerCase();
+    return hay.indexOf(searchText)!==-1;
+  }
+  function phoneLinks(o){
+    var digits=String(o.phone||'').replace(/\D/g,'');
+    if(!digits)return '';
+    var intl=digits.length===10?'91'+digits:digits;
+    return '<div class="contact">'+
+      '<a href="tel:+'+intl+'">Call karein</a>'+
+      '<a class="wa" href="https://wa.me/'+intl+'" target="_blank" rel="noopener">WhatsApp</a>'+
+      '</div>';
+  }
+
   function render(){
     var list=document.getElementById('orderList');
     var activeEl=document.activeElement;
     var focusNum=activeEl&&activeEl.getAttribute?activeEl.getAttribute('data-pin-input'):null;
     var focusPos=focusNum&&typeof activeEl.selectionStart==='number'?activeEl.selectionStart:null;
-    var today=orders.filter(isToday);
-    var live=today.filter(function(o){return o.status!=='radd';});
-    document.getElementById('sumCount').textContent=today.length;
-    document.getElementById('sumTotal').textContent='₹'+live.reduce(function(s,o){return s+(o.total||0);},0);
-    document.getElementById('sumNew').textContent=orders.filter(function(o){return o.status==='naya';}).length;
-    if(orders.length===0){
-      list.innerHTML='<div class="empty">Abhi koi order nahi aaya hai.<br>Website se order place hote hi woh yahan dikhega.</div>';
+
+    /* Saar: chal rahe order abhi ke, de-diya aaj ke (rakam sirf unhi ki,
+       radd wale rakam mein kabhi nahi). */
+    var doneToday=orders.filter(function(o){return o.status==='de-diya'&&isToday(o);});
+    var newCount=orders.filter(function(o){return o.status==='naya';}).length;
+    var lateCount=orders.filter(isLate).length;
+    document.getElementById('sumNew').textContent=newCount;
+    document.getElementById('sumMaking').textContent=orders.filter(function(o){return o.status==='ban-raha-hai';}).length;
+    document.getElementById('sumReady').textContent=orders.filter(function(o){return o.status==='taiyaar';}).length;
+    document.getElementById('sumDone').textContent=doneToday.length;
+    document.getElementById('sumDoneTotal').textContent='₹'+doneToday.reduce(function(s,o){return s+(o.total||0);},0)+' mile';
+    document.getElementById('sumLate').textContent=lateCount;
+    document.getElementById('sumLateCard').classList.toggle('has-late',lateCount>0);
+    document.title=newCount>0?'('+newCount+' naye) '+BASE_TITLE:BASE_TITLE;
+
+    var counts={
+      'sab':orders.length,
+      'naya':newCount,
+      'ban-raha-hai':orders.filter(function(o){return o.status==='ban-raha-hai';}).length,
+      'taiyaar':orders.filter(function(o){return o.status==='taiyaar';}).length,
+      'ho-gaye':orders.filter(function(o){return o.status==='de-diya'||o.status==='radd';}).length
+    };
+    document.querySelectorAll('#tabs [data-filter]').forEach(function(btn){
+      var f=btn.getAttribute('data-filter');
+      btn.setAttribute('aria-pressed',f===filter?'true':'false');
+      btn.querySelector('[data-count]').textContent=counts[f];
+    });
+
+    var visible=orders.filter(function(o){return matchesFilter(o)&&matchesSearch(o);});
+    if(visible.length===0){
+      if(orders.length===0){
+        list.innerHTML='<div class="empty"><span class="big">Abhi koi order nahi</span>'+
+          'Website se order place hote hi woh yahan apne aap dikhega — page band karke dobara kholne ki zaroorat nahi.</div>';
+      }else{
+        list.innerHTML='<div class="empty"><span class="big">Is filter mein koi order nahi</span>'+
+          (searchText?'Khoj se kuch nahi mila — naam, order number ya mobile dobara check karein.':'Dusra filter chunein, order wahan honge.')+
+          '<br><button class="btn btn-amber" type="button" id="clearFilters">Sab order dikhayein</button></div>';
+        document.getElementById('clearFilters').addEventListener('click',function(){
+          filter='sab';searchText='';searchInput.value='';
+          searchWrap.classList.remove('has-text');
+          render();
+        });
+      }
+      orders.forEach(function(o){seen[o.number]=1;});
+      firstLoad=false;
       return;
     }
-    var activeRank=function(o){return (o.status==='de-diya'||o.status==='radd')?1:0;};
-    var sorted=orders.slice().sort(function(a,b){
+
+    var activeRank=function(o){return isActive(o)?0:1;};
+    var sorted=visible.slice().sort(function(a,b){
       if(activeRank(a)!==activeRank(b))return activeRank(a)-activeRank(b);
       var ta=a.wantedAt?new Date(a.wantedAt).getTime():0, tb=b.wantedAt?new Date(b.wantedAt).getTime():0;
       return activeRank(a)?tb-ta:ta-tb;
     });
     list.innerHTML=sorted.map(function(o){
-      var fresh=!firstLoad&&!seen[o.number];
-      var typeLine=o.type==='dinein'
-        ? 'Dine-in — cafe mein baith kar'+(o.table?' · Table '+esc(o.table):'')+(o.people?' · '+esc(o.people)+' log':'')
-        : 'Pickup — cafe se le jayenge';
-      var wantedHtml='', late=false;
+      var fresh=freshUntil[o.number]&&freshUntil[o.number]>Date.now();
+      var typeChip=o.type==='dinein'
+        ? '<span class="chip type-dinein">Dine-in'+(o.table?' · Table '+esc(o.table):'')+(o.people?' · '+esc(o.people)+' log':'')+'</span>'
+        : '<span class="chip type-pickup">Pickup — le jayenge</span>';
+      var wantedHtml='', late=isLate(o);
       if(o.wantedAt){
-        var wd=new Date(o.wantedAt), diffMin=Math.round((wd.getTime()-Date.now())/60000);
-        var wLabel=wd.toLocaleString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true});
-        var dueText;
-        if(o.status==='de-diya'||o.status==='radd')dueText='';
-        else if(diffMin>1)dueText=' · '+diffMin+' minute mein chahiye';
-        else if(diffMin>=-1)dueText=' · abhi chahiye';
-        else{dueText=' · '+Math.abs(diffMin)+' minute der ho gayi';late=true;}
-        wantedHtml='<p class="oc-wanted">Order chahiye: '+esc(wLabel)+' baje<span class="due">'+esc(dueText)+'</span></p>';
+        var wd=new Date(o.wantedAt);
+        var wLabel=wd.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true});
+        var diffMin=dueMinutes(o), dueHtml='';
+        if(diffMin!==null){
+          if(diffMin>10)dueHtml='<span class="due">'+diffMin+' minute mein chahiye</span>';
+          else if(diffMin>1)dueHtml='<span class="due soon">'+diffMin+' minute mein chahiye</span>';
+          else if(diffMin>=-1)dueHtml='<span class="due soon">Abhi chahiye</span>';
+          else dueHtml='<span class="due late">'+Math.abs(diffMin)+' minute der ho gayi</span>';
+        }
+        wantedHtml='<div class="oc-wanted"><span><span class="w-label">Order chahiye</span><br>'+
+          '<span class="w-time">'+esc(wLabel)+'</span></span>'+dueHtml+'</div>';
       }
       var items=(o.items||[]).map(function(it){
-        return '<div><span>'+esc(it.name)+' × '+it.qty+'</span><span>₹'+(it.price*it.qty)+'</span></div>';
+        return '<div><span><span class="qty">×'+it.qty+'</span>'+esc(it.name)+'</span><span>₹'+(it.price*it.qty)+'</span></div>';
       }).join('');
       var done=o.status==='de-diya'||o.status==='radd';
       function act(status,label,cls){
         return '<button class="btn '+cls+'" type="button" data-status="'+status+'" data-num="'+esc(o.number)+'">'+label+'</button>';
       }
       /* Button haalat ke hisab se hi: aage ka kadam bada, Radd chhota.
-         De diya sirf Taiyaar par, PIN milan ke saath. */
+         De diya sirf Taiyaar par, PIN milan ke saath. Bill print har order par. */
       var actionsHtml='';
-      if(o.status==='naya')actionsHtml=act('ban-raha-hai','Ban raha hai','btn-amber')+act('taiyaar','Taiyaar','btn-dark')+act('radd','Radd','btn-line btn-radd');
-      else if(o.status==='ban-raha-hai')actionsHtml=act('taiyaar','Taiyaar','btn-dark')+act('radd','Radd','btn-line btn-radd');
-      else if(o.status==='taiyaar')actionsHtml='<button class="btn btn-amber" type="button" data-give="'+esc(o.number)+'">De diya (PIN milayein)</button>'+act('radd','Radd','btn-line btn-radd');
+      if(o.status==='naya')actionsHtml=act('ban-raha-hai','Ban raha hai','btn-amber')+act('taiyaar','Taiyaar','btn-dark');
+      else if(o.status==='ban-raha-hai')actionsHtml=act('taiyaar','Taiyaar','btn-dark');
+      else if(o.status==='taiyaar')actionsHtml='<button class="btn btn-amber" type="button" data-give="'+esc(o.number)+'">De diya (PIN milayein)</button>';
+      actionsHtml+='<button class="btn btn-line btn-small" type="button" data-print="'+esc(o.number)+'">Bill print</button>';
+      if(isActive(o))actionsHtml+=act('radd','Radd','btn-line btn-small');
       var verifyState=openVerify[o.number]||null;
       return '<article class="order-card'+(fresh?' fresh':'')+(done?' done':'')+(late?' late':'')+'">'+
         '<div class="oc-head"><span class="oc-num">'+esc(o.number)+'</span>'+
         '<span class="status-tag '+esc(o.status||'naya')+'">'+esc(STATUS_LABEL[o.status]||o.status||'Naya')+'</span></div>'+
-        '<div class="oc-when">'+esc(orderWhen(o))+'</div>'+
-        '<p class="oc-meta"><b>'+esc(o.name)+'</b>'+(o.phone?' · '+esc(o.phone):'')+'<br>'+typeLine+'</p>'+
         wantedHtml+
-        '<div class="oc-items">'+items+'<div class="oc-total"><span>Kul yog</span><span>₹'+o.total+'</span></div></div>'+
+        '<div class="oc-meta"><div class="oc-who"><b>'+esc(o.name)+'</b>'+typeChip+'</div>'+
+        (o.phone?phoneLinks(o):'')+'</div>'+
         (o.note?'<p class="oc-note"><b>Khaas baat:</b> '+esc(o.note)+'</p>':'')+
-        (actionsHtml?'<div class="oc-actions">'+actionsHtml+'</div>':'')+
+        '<div class="oc-items">'+items+
+        '<div class="oc-total"><span>Kul yog</span><b>₹'+o.total+'</b></div></div>'+
+        '<div class="oc-arrived">Order aaya: '+esc(orderWhen(o))+(o.phone?' · Mobile '+esc(o.phone):'')+'</div>'+
+        '<div class="oc-actions">'+actionsHtml+'</div>'+
         (o.status==='taiyaar'
           ? '<div class="pin-verify" id="verify-'+esc(o.number)+'"'+(verifyState?'':' hidden')+'>'+
             '<input type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Customer ka PIN" aria-label="Customer ka order PIN" data-pin-input="'+esc(o.number)+'" value="'+esc(verifyState?verifyState.value:'')+'"'+(verifyState&&verifyState.error?' aria-invalid="true"':'')+' />'+
@@ -337,8 +556,12 @@
           : '')+
         '</article>';
     }).join('');
+
     list.querySelectorAll('[data-status]').forEach(function(b){
       b.addEventListener('click',function(){setStatus(b.getAttribute('data-num'),b.getAttribute('data-status'));});
+    });
+    list.querySelectorAll('[data-print]').forEach(function(b){
+      b.addEventListener('click',function(){printBill(b.getAttribute('data-print'));});
     });
     list.querySelectorAll('[data-give]').forEach(function(b){
       b.addEventListener('click',function(){
@@ -411,6 +634,35 @@
       }
     }
   }
+
+  /* Bill print: sirf us order ka bill, PIN print par kabhi nahi. */
+  function printBill(number){
+    var o=orders.filter(function(x){return x.number===number;})[0];
+    if(!o)return;
+    var typeLine=o.type==='dinein'
+      ? 'Dine-in'+(o.table?' · Table '+o.table:'')+(o.people?' · '+o.people+' log':'')
+      : 'Pickup — cafe se le jayenge';
+    var wanted=o.wantedAt
+      ? new Date(o.wantedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true})+' baje'
+      : '';
+    document.getElementById('printArea').innerHTML=
+      '<div class="p-cafe">Pahadi Cup Café</div>'+
+      '<div class="p-demo">DEMO BILL</div>'+
+      '<div class="p-row"><span>Order number</span><b>'+esc(o.number)+'</b></div>'+
+      '<div class="p-row"><span>Naam</span><span>'+esc(o.name)+'</span></div>'+
+      (o.phone?'<div class="p-row"><span>Mobile</span><span>'+esc(o.phone)+'</span></div>':'')+
+      '<div class="p-row"><span>Order</span><span>'+esc(typeLine)+'</span></div>'+
+      (wanted?'<div class="p-row"><span>Chahiye</span><b>'+esc(wanted)+'</b></div>':'')+
+      '<div class="p-row"><span>Order aaya</span><span>'+esc(orderWhen(o))+'</span></div>'+
+      (o.note?'<div class="p-row"><span>Khaas baat</span><span>'+esc(o.note)+'</span></div>':'')+
+      '<div class="p-items">'+(o.items||[]).map(function(it){
+        return '<div class="p-row"><span>'+esc(it.name)+' × '+it.qty+'</span><span>₹'+(it.price*it.qty)+'</span></div>';
+      }).join('')+'</div>'+
+      '<div class="p-row p-total"><span>Kul yog</span><span>₹'+o.total+'</span></div>'+
+      '<div class="p-foot">Payment counter par. Dhanyavaad!</div>';
+    window.print();
+  }
+
   function arrive(newOrders){
     /* Order PIN panel ki list/DOM mein kabhi na aaye. Demo mode mein milan
        ke liye alag map mein rakho; live mode mein backend hi milata hai. */
@@ -421,8 +673,12 @@
     var before={}; orders.forEach(function(o){before[o.number]=1;});
     var fresh=newOrders.filter(function(o){return !before[o.number]&&o.status==='naya';});
     orders=newOrders;
+    if(fresh.length&&!firstLoad){
+      fresh.forEach(function(o){freshUntil[o.number]=Date.now()+25000;});
+      beep();
+      showToast('Naya order aaya hai — '+fresh[0].number);
+    }
     render();
-    if(fresh.length&&!firstLoad){beep();showToast('Naya order aaya hai — '+fresh[0].number);}
   }
 
   function loadDemo(){
@@ -432,18 +688,36 @@
       try{var last=JSON.parse(localStorage.getItem('pahadi-last-order')||'null');if(last)all=[last];}catch(e){}
     }
     all.forEach(function(o){if(!o.status)o.status='naya';});
+    setConn(true);
     arrive(all);
   }
   function pin(){try{return sessionStorage.getItem('pahadi-cafe-pin')||'';}catch(e){return '';}}
+  function setConn(ok){
+    var dot=document.getElementById('liveDot'), text=document.getElementById('liveText');
+    var banner=document.getElementById('connBanner');
+    if(ok){
+      dot.classList.remove('down');
+      text.textContent=demoMode?'Demo mode':'Live hai';
+      banner.classList.remove('show');
+    }else{
+      dot.classList.add('down');
+      text.textContent='Backend band';
+      /* Purane order gayab nahi hote — wajah aur dobara koshish upar dikhti hai. */
+      document.getElementById('connText').textContent=
+        'Backend se jud nahi pa raha — neeche purane order dikh rahe hain, naye abhi nahi aayenge. Internet check karke dobara koshish karein.';
+      banner.classList.add('show');
+    }
+  }
   function loadLive(){
     fetch(ORDER_API_URL.replace(/\/$/,'')+'/api/orders',{headers:{'X-Cafe-Pin':pin()}})
       .then(function(r){
         if(r.status===401){lockPanel('PIN galat hai — dobara daalein');throw new Error('pin');}
+        if(!r.ok)throw new Error('backend');
         return r.json();
       })
-      .then(function(data){arrive(data.orders||[]);})
+      .then(function(data){setConn(true);arrive(data.orders||[]);})
       .catch(function(e){
-        if(e.message!=='pin')document.getElementById('liveText').textContent='Backend se jud nahi pa raha — dobara koshish ho rahi hai';
+        if(e.message!=='pin')setConn(false);
       });
   }
   function load(){ if(demoMode)loadDemo(); else loadLive(); }
@@ -491,10 +765,12 @@
     clearInterval(pollTimer);
     document.getElementById('panel').hidden=true;
     document.getElementById('pinCard').hidden=false;
+    document.title=BASE_TITLE;
     if(msg)showToast(msg);
   }
   document.getElementById('lockBtn').addEventListener('click',function(){lockPanel('Panel band ho gaya');});
   document.getElementById('refreshBtn').addEventListener('click',load);
+  document.getElementById('retryBtn').addEventListener('click',load);
   document.getElementById('pinCard').addEventListener('submit',function(e){
     e.preventDefault();
     var input=document.getElementById('pinInput'), err=document.getElementById('errPin');
